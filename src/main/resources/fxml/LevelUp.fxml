@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.taskknight.controller.LevelUpController"
+           stylesheets="@../css/dark-theme.css"
+           prefWidth="1100" prefHeight="720"
+           style="-fx-background-color:rgba(0,0,0,0.85);">
+
+    <VBox alignment="CENTER" spacing="24"
+          maxWidth="480"
+          style="-fx-background-color:#1A2E45;
+                 -fx-background-radius:20px;
+                 -fx-border-color:#C0A060;
+                 -fx-border-radius:20px;
+                 -fx-border-width:2.5px;
+                 -fx-padding:52px 48px;">
+
+        <Label text="LEVEL UP!"
+               style="-fx-font-size:48px;
+                      -fx-font-weight:bold;
+                      -fx-text-fill:#C0A060;"/>
+
+        <Label fx:id="levelLabel"
+               text="You reached Level 2!"
+               style="-fx-font-size:24px;
+                      -fx-text-fill:#E8EAF0;
+                      -fx-font-weight:bold;"/>
+
+        <Separator prefWidth="360"/>
+
+        <VBox spacing="12" alignment="CENTER">
+
+            <Label text="Rewards unlocked:"
+                   styleClass="label-muted"/>
+
+            <HBox spacing="24" alignment="CENTER">
+                <VBox alignment="CENTER" spacing="4"
+                      styleClass="stat-tile"
+                      style="-fx-min-width:110px;">
+                    <Label fx:id="hpBonusLabel"
+                           text="+10 HP"
+                           style="-fx-font-size:20px;
+                                  -fx-font-weight:bold;
+                                  -fx-text-fill:#4CAF82;"/>
+                    <Label text="Max HP restored"
+                           styleClass="stat-tile-name"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="4"
+                      styleClass="stat-tile"
+                      style="-fx-min-width:110px;">
+                    <Label fx:id="statBonusLabel"
+                           text="+2 Stats"
+                           style="-fx-font-size:20px;
+                                  -fx-font-weight:bold;
+                                  -fx-text-fill:#C0A060;"/>
+                    <Label text="All stats"
+                           styleClass="stat-tile-name"/>
+                </VBox>
+            </HBox>
+
+        </VBox>
+
+        <Separator prefWidth="360"/>
+
+        <Label fx:id="messageLabel"
+               text="Your legend grows stronger!"
+               styleClass="label-subtitle"
+               style="-fx-font-size:14px;"
+               wrapText="true"
+               maxWidth="360"/>
+
+        <Button text="Continue Your Quest"
+                styleClass="btn-primary"
+                style="-fx-padding:14px 32px;
+                       -fx-font-size:16px;"
+                onAction="#handleContinue"/>
+
+    </VBox>
+
+</StackPane>

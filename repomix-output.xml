@@ -1,0 +1,5309 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+package.json
+pom.xml
+src/main/java/com/taskknight/controller/AddQuestController.java
+src/main/java/com/taskknight/controller/AuthController.java
+src/main/java/com/taskknight/controller/DashboardController.java
+src/main/java/com/taskknight/controller/LevelUpController.java
+src/main/java/com/taskknight/controller/QuestLogController.java
+src/main/java/com/taskknight/controller/TavernController.java
+src/main/java/com/taskknight/controller/TimerController.java
+src/main/java/com/taskknight/dao/ActivityLogDAO.java
+src/main/java/com/taskknight/dao/CharacterDAO.java
+src/main/java/com/taskknight/dao/QuestDAO.java
+src/main/java/com/taskknight/dao/RewardDAO.java
+src/main/java/com/taskknight/dao/UserDAO.java
+src/main/java/com/taskknight/db/DatabaseManager.java
+src/main/java/com/taskknight/Main.java
+src/main/java/com/taskknight/model/CharacterStats.java
+src/main/java/com/taskknight/model/InventoryItem.java
+src/main/java/com/taskknight/model/Quest.java
+src/main/java/com/taskknight/model/Reward.java
+src/main/java/com/taskknight/model/SubTask.java
+src/main/java/com/taskknight/model/User.java
+src/main/java/com/taskknight/service/AuthService.java
+src/main/java/com/taskknight/service/PenaltyService.java
+src/main/java/com/taskknight/service/QuestService.java
+src/main/java/com/taskknight/service/TavernService.java
+src/main/java/com/taskknight/timer/TimerService.java
+src/main/java/com/taskknight/util/SessionManager.java
+src/main/resources/css/dark-theme.css
+src/main/resources/fxml/AddQuest.fxml
+src/main/resources/fxml/Dashboard.fxml
+src/main/resources/fxml/LevelUp.fxml
+src/main/resources/fxml/Login.fxml
+src/main/resources/fxml/QuestLog.fxml
+src/main/resources/fxml/Register.fxml
+src/main/resources/fxml/Tavern.fxml
+src/main/resources/fxml/TimerOverlay.fxml
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+### IntelliJ IDEA ###
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+</file>
+
+<file path="package.json">
+{
+  "dependencies": {
+    "repomix": "^1.12.0"
+  }
+}
+</file>
+
+<file path="pom.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.taskknight</groupId>
+    <artifactId>taskknight</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.source>24</maven.compiler.source>
+        <maven.compiler.target>24</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <javafx.version>23.0.1</javafx.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- JavaFX Controls (buttons, tables, lists) -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- JavaFX FXML (screen layout files) -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- JavaFX Graphics (rendering engine) -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- SQLite database driver -->
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>3.45.1.0</version>
+        </dependency>
+
+        <!-- BCrypt for secure password hashing -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
+
+        <!-- JUnit 5 for testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- Enforce Java 24 compilation -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>24</source>
+                    <target>24</target>
+                </configuration>
+            </plugin>
+
+            <!-- JavaFX runner — use: mvn javafx:run -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>com.taskknight.Main</mainClass>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
+</file>
+
+<file path="src/main/java/com/taskknight/controller/AddQuestController.java">
+package com.taskknight.controller;
+
+import com.taskknight.model.Quest;
+import com.taskknight.model.Quest.QuestCategory;
+import com.taskknight.model.Quest.QuestType;
+import com.taskknight.service.QuestService;
+import com.taskknight.util.SessionManager;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
+import java.time.LocalDateTime;
+import java.util.ResourceBundle;
+
+/**
+ * AddQuestController — handles the Add Quest form.
+ */
+public class AddQuestController implements Initializable {
+
+    @FXML private TextField  titleField;
+    @FXML private TextArea   descriptionField;
+    @FXML private ComboBox<String> typeCombo;
+    @FXML private ComboBox<String> categoryCombo;
+    @FXML private Slider     difficultySlider;
+    @FXML private Label      difficultyLabel;
+    @FXML private DatePicker deadlinePicker;
+    @FXML private Label      xpPreviewLabel;
+    @FXML private Label      goldPreviewLabel;
+    @FXML private Label      messageLabel;
+
+    private final QuestService questService = new QuestService();
+
+    private static final String[] DIFFICULTY_NAMES =
+            {"", "Easy", "Medium", "Hard", "Epic", "Legendary"};
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // Populate dropdowns
+        typeCombo.getItems().addAll("STANDARD", "DAILY", "EPIC");
+        typeCombo.setValue("STANDARD");
+
+        categoryCombo.getItems().addAll(
+                "FITNESS", "STUDY", "SELF_CARE", "OTHER");
+        categoryCombo.setValue("OTHER");
+
+        // Style combo boxes text
+        typeCombo.setStyle(
+                "-fx-background-color:#0D1B2A;" +
+                        "-fx-text-fill:#E8EAF0;");
+        categoryCombo.setStyle(
+                "-fx-background-color:#0D1B2A;" +
+                        "-fx-text-fill:#E8EAF0;");
+
+        // Difficulty slider listener
+        difficultySlider.valueProperty().addListener(
+                (obs, old, val) -> updateDifficultyDisplay(
+                        val.intValue()));
+
+        // Also update preview when category changes
+        categoryCombo.valueProperty().addListener(
+                (obs, old, val) -> updateRewardPreview());
+        typeCombo.valueProperty().addListener(
+                (obs, old, val) -> updateRewardPreview());
+
+        updateDifficultyDisplay(1);
+    }
+
+    private void updateDifficultyDisplay(int value) {
+        String name = value >= 1 && value <= 5
+                ? DIFFICULTY_NAMES[value] : "Easy";
+        difficultyLabel.setText(value + " - " + name);
+        updateRewardPreview();
+    }
+
+    private void updateRewardPreview() {
+        int diff = (int) difficultySlider.getValue();
+        xpPreviewLabel.setText("XP: " + (50 * diff));
+        goldPreviewLabel.setText("Gold: " + (10 * diff));
+    }
+
+    @FXML
+    private void handleCreate() {
+        String title = titleField.getText();
+        if (title == null || title.isBlank()) {
+            messageLabel.setText("Please enter a quest title.");
+            return;
+        }
+
+        int userId = SessionManager.getInstance()
+                .getCurrentUser().getId();
+
+        Quest quest = new Quest();
+        quest.setUserId(userId);
+        quest.setTitle(title.trim());
+        quest.setDescription(descriptionField.getText());
+        quest.setType(QuestType.valueOf(
+                typeCombo.getValue()));
+        quest.setCategory(QuestCategory.valueOf(
+                categoryCombo.getValue()));
+        quest.setDifficulty(
+                (int) difficultySlider.getValue());
+
+        // Set deadline if picked
+        if (deadlinePicker.getValue() != null) {
+            quest.setDeadline(
+                    deadlinePicker.getValue().atTime(23, 59));
+        }
+
+        QuestService.QuestResult result =
+                questService.createQuest(quest);
+
+        if (result.success()) {
+            goToDashboard();
+        } else {
+            messageLabel.setText(result.message());
+        }
+    }
+
+    @FXML
+    private void handleCancel() {
+        goToDashboard();
+    }
+
+    private void goToDashboard() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/Dashboard.fxml"));
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage)
+                    titleField.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/controller/AuthController.java">
+package com.taskknight.controller;
+import com.taskknight.Main;
+import com.taskknight.service.AuthService;
+import com.taskknight.service.AuthService.AuthResult;
+import javafx.application.Platform;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+
+/**
+ * AuthController — handles Login and Register screens.
+ *
+ * Both Login.fxml and Register.fxml use this same controller.
+ * Fields that don't exist in a given screen are simply null
+ * and are guarded with null checks.
+ */
+public class AuthController {
+
+    // ── Injected from FXML ────────────────────────────────────
+    @FXML private TextField     usernameField;
+    @FXML private PasswordField passwordField;
+    @FXML private PasswordField confirmPasswordField; // Register only
+    @FXML private Label         messageLabel;
+    @FXML private Button        loginButton;
+    @FXML private Button        registerButton;
+
+    private final AuthService authService = new AuthService();
+
+    // ─────────────────────────────────────────────────────────
+    //  LOGIN
+    // ─────────────────────────────────────────────────────────
+
+    @FXML
+    private void handleLogin() {
+        String username = usernameField.getText();
+        String password = passwordField.getText();
+        if (loginButton != null)
+            loginButton.setDisable(true);
+
+        AuthResult result =
+                authService.login(username, password);
+
+        if (result.success()) {
+            Main.runPostLoginChecks(); // ← ADD THIS LINE
+            showDashboard();
+        } else {
+            showError(result.message());
+            if (loginButton != null)
+                loginButton.setDisable(false);
+        }
+    }
+
+    @FXML
+    private void handleRegister() {
+        String username = usernameField.getText();
+        String password = passwordField.getText();
+        String confirm  = confirmPasswordField != null
+                ? confirmPasswordField.getText() : "";
+
+        if (registerButton != null)
+            registerButton.setDisable(true);
+
+        AuthResult result = authService.register(
+                username, password, confirm);
+
+        if (result.success()) {
+            Main.runPostLoginChecks(); // ← ADD THIS LINE
+            showDashboard();
+        } else {
+            showError(result.message());
+            if (registerButton != null)
+                registerButton.setDisable(false);
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  REGISTER
+    // ─────────────────────────────────────────────────────────
+
+
+
+    // ─────────────────────────────────────────────────────────
+    //  SCREEN NAVIGATION
+    // ─────────────────────────────────────────────────────────
+
+    @FXML
+    private void showRegister() {
+        loadScreen("/fxml/Register.fxml");
+    }
+
+    @FXML
+    private void showLogin() {
+        loadScreen("/fxml/Login.fxml");
+    }
+
+    private void showDashboard() {
+        // Dashboard will be built in Phase 3
+        // For now, show a placeholder
+        loadScreen("/fxml/Dashboard.fxml");
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  HELPERS
+    // ─────────────────────────────────────────────────────────
+
+    private void showError(String message) {
+        if (messageLabel != null) {
+            messageLabel.setStyle(
+                    "-fx-text-fill: #E05555; -fx-font-size: 13px;");
+            messageLabel.setText(message);
+        }
+    }
+
+    private void showSuccess(String message) {
+        if (messageLabel != null) {
+            messageLabel.setStyle(
+                    "-fx-text-fill: #4CAF82; -fx-font-size: 13px;");
+            messageLabel.setText(message);
+        }
+    }
+
+    private void loadScreen(String fxmlPath) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(fxmlPath));
+            Scene scene = new Scene(loader.load());
+
+            Stage stage = (Stage)
+                    usernameField.getScene().getWindow();
+            stage.setScene(scene);
+            stage.centerOnScreen();
+
+        } catch (IOException e) {
+            System.err.println("[Auth] Failed to load screen: "
+                    + fxmlPath);
+            e.printStackTrace();
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/controller/DashboardController.java">
+package com.taskknight.controller;
+
+import com.taskknight.dao.QuestDAO;
+import com.taskknight.model.CharacterStats;
+import com.taskknight.model.Quest;
+import com.taskknight.model.User;
+import com.taskknight.util.SessionManager;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
+import java.net.URL;
+import java.util.List;
+import java.util.ResourceBundle;
+
+/**
+ * DashboardController — drives the main RPG dashboard.
+ *
+ * On load:
+ *   1. Reads current user + character from SessionManager
+ *   2. Populates avatar, stats, HP/XP bars
+ *   3. Loads active quests and renders quest cards
+ */
+public class DashboardController implements Initializable {
+
+    // ── Avatar + Stats ────────────────────────────────────────
+    @FXML private Label       avatarLabel;
+    @FXML private Label       characterNameLabel;
+    @FXML private Label       levelBadgeLabel;
+    @FXML private ProgressBar hpBar;
+    @FXML private Label       hpValueLabel;
+    @FXML private ProgressBar xpBar;
+    @FXML private Label       xpValueLabel;
+    @FXML private Label       strengthLabel;
+    @FXML private Label       intelligenceLabel;
+    @FXML private Label       spiritLabel;
+
+    // ── Top bar ───────────────────────────────────────────────
+    @FXML private Label goldLabel;
+    @FXML private Label usernameLabel;
+
+    // ── Quest list ────────────────────────────────────────────
+    @FXML private VBox  questListContainer;
+    @FXML private Label questCountLabel;
+    @FXML private Label emptyQuestLabel;
+
+    private final QuestDAO questDAO = new QuestDAO();
+
+    // ─────────────────────────────────────────────────────────
+    //  INITIALIZE — called automatically when FXML loads
+    // ─────────────────────────────────────────────────────────
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        loadPlayerData();
+        loadQuests();
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  LOAD PLAYER DATA
+    // ─────────────────────────────────────────────────────────
+
+    private void loadPlayerData() {
+
+        User user = SessionManager.getInstance().getCurrentUser();
+        CharacterStats stats =
+                SessionManager.getInstance().getCurrentCharacter();
+
+        if (user == null || stats == null) return;
+
+        // ── Top bar ───────────────────────────────────────────
+        usernameLabel.setText(user.getUsername());
+        goldLabel.setText(String.valueOf(stats.getGold()));
+
+        // ── Character name + level ────────────────────────────
+        characterNameLabel.setText(user.getUsername());
+        levelBadgeLabel.setText("Level " + stats.getLevel());
+
+        // ── Avatar emoji based on state ───────────────────────
+        avatarLabel.setText(getAvatarEmoji(stats));
+
+        // ── HP bar ────────────────────────────────────────────
+        double hpPercent = stats.getHpPercent();
+        hpBar.setProgress(hpPercent);
+        hpValueLabel.setText(stats.getHp() + " / " + stats.getMaxHp());
+
+        // Change HP bar colour based on health
+        if (hpPercent <= 0.30) {
+            hpBar.getStyleClass().removeAll("progress-bar-hp");
+            hpBar.getStyleClass().add("progress-bar-hp-low");
+        } else {
+            hpBar.getStyleClass().removeAll("progress-bar-hp-low");
+            hpBar.getStyleClass().add("progress-bar-hp");
+        }
+
+        // ── XP bar ────────────────────────────────────────────
+        xpBar.setProgress(stats.getXpPercent());
+        xpValueLabel.setText(
+                stats.getCurrentXP() + " / " + stats.getXpToNext());
+
+        // ── Stat tiles ────────────────────────────────────────
+        strengthLabel.setText(String.valueOf(stats.getStrength()));
+        intelligenceLabel.setText(
+                String.valueOf(stats.getIntelligence()));
+        spiritLabel.setText(String.valueOf(stats.getSpirit()));
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  LOAD QUESTS
+    // ─────────────────────────────────────────────────────────
+
+    private void loadQuests() {
+        User user = SessionManager.getInstance().getCurrentUser();
+        if (user == null) return;
+
+        List<Quest> quests =
+                questDAO.findActiveByUserId(user.getId());
+
+        // Clear existing cards
+        questListContainer.getChildren().clear();
+
+        if (quests.isEmpty()) {
+            questListContainer.getChildren().add(emptyQuestLabel);
+            questCountLabel.setText("No active quests");
+            return;
+        }
+
+        questCountLabel.setText(
+                quests.size() + " quest" +
+                        (quests.size() == 1 ? "" : "s") + " awaiting");
+
+        // Build a card for each quest
+        for (Quest quest : quests) {
+            VBox card = buildQuestCard(quest);
+            questListContainer.getChildren().add(card);
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  BUILD QUEST CARD
+    // ─────────────────────────────────────────────────────────
+
+    private VBox buildQuestCard(Quest quest) {
+        VBox card = new VBox(6);
+        card.getStyleClass().add("quest-card");
+
+        // ── Row 1: Title + type badge ─────────────────────────
+        HBox titleRow = new HBox(10);
+        titleRow.setAlignment(
+                javafx.geometry.Pos.CENTER_LEFT);
+
+        Label title = new Label(quest.getTitle());
+        title.getStyleClass().add("quest-title");
+
+        Label badge = new Label(quest.getType().name());
+        badge.getStyleClass().add(getBadgeStyle(quest));
+
+        titleRow.getChildren().addAll(title, badge);
+
+        // ── Row 2: Category + rewards ─────────────────────────
+        HBox metaRow = new HBox(12);
+        metaRow.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+
+        Label category = new Label(
+                getCategoryEmoji(quest) + " " +
+                        quest.getCategory().name());
+        category.getStyleClass().add("quest-meta");
+
+        javafx.scene.layout.Pane spacer =
+                new javafx.scene.layout.Pane();
+        HBox.setHgrow(spacer,
+                javafx.scene.layout.Priority.ALWAYS);
+
+        Label xpReward = new Label(
+                "✨ +" + quest.getEffectiveXP() + " XP");
+        xpReward.getStyleClass().add("quest-xp");
+
+        Label goldReward = new Label(
+                "🪙 +" + quest.getEffectiveGold());
+        goldReward.getStyleClass().add("quest-gold");
+
+        metaRow.getChildren().addAll(
+                category, spacer, xpReward, goldReward);
+
+        // ── Row 3: Deadline (if set) ──────────────────────────
+        card.getChildren().addAll(titleRow, metaRow);
+
+        if (quest.getDeadline() != null) {
+            Label deadline = new Label(
+                    "⏰ Due: " + quest.getDeadline()
+                            .toLocalDate().toString());
+            deadline.getStyleClass().add("quest-meta");
+            if (quest.isOverdue()) {
+                deadline.setStyle("-fx-text-fill: #E05555;");
+            }
+            card.getChildren().add(deadline);
+        }
+
+        return card;
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  NAVIGATION HANDLERS
+    // ─────────────────────────────────────────────────────────
+
+    @FXML private void showDashboard() { /* already here */ }
+
+
+
+    @FXML
+    private void showTavern() {
+        loadScreen("/fxml/Tavern.fxml");
+    }
+
+    @FXML
+    private void showTimer() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/fxml/TimerOverlay.fxml"));
+            Scene timerScene = new Scene(loader.load());
+
+            Stage timerStage = new Stage();
+            timerStage.setTitle("Focus Timer");
+            timerStage.setScene(timerScene);
+            timerStage.setAlwaysOnTop(true);
+            timerStage.setResizable(false);
+
+            // Position top-right corner
+            timerStage.setX(
+                    javafx.stage.Screen.getPrimary()
+                            .getVisualBounds().getMaxX() - 340);
+            timerStage.setY(60);
+
+            timerStage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void showAddQuest() {
+        loadScreen("/fxml/AddQuest.fxml");
+    }
+
+    @FXML
+    private void showQuestLog() {
+        loadScreen("/fxml/QuestLog.fxml");
+    }
+
+    @FXML
+    private void handleLogout() {
+        SessionManager.getInstance().logout();
+        loadScreen("/fxml/Login.fxml");
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  HELPERS
+    // ─────────────────────────────────────────────────────────
+
+    private String getAvatarEmoji(CharacterStats stats) {
+        return switch (stats.getAvatarState()) {
+            case HEALTHY  -> "⚔";
+            case TIRED    -> "~";
+            case CRITICAL -> "!";
+        };
+    }
+
+    private String getBadgeStyle(Quest quest) {
+        return switch (quest.getType()) {
+            case DAILY    -> "badge-daily";
+            case EPIC     -> "badge-epic";
+            case STANDARD -> "badge-standard";
+        };
+    }
+
+    private String getCategoryEmoji(Quest quest) {
+        return switch (quest.getCategory()) {
+            case FITNESS   -> "⚔️";
+            case STUDY     -> "📚";
+            case SELF_CARE -> "🧘";
+            case OTHER     -> "📌";
+        };
+    }
+
+    private void showComingSoon(String feature) {
+        System.out.println("[Nav] " + feature
+                + " coming in a future phase.");
+    }
+
+    private void loadScreen(String fxmlPath) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(fxmlPath));
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage)
+                    goldLabel.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            System.err.println("[Dashboard] Failed to load: "
+                    + fxmlPath);
+            e.printStackTrace();
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/controller/LevelUpController.java">
+package com.taskknight.controller;
+
+import com.taskknight.dao.CharacterDAO;
+import com.taskknight.model.CharacterStats;
+import com.taskknight.util.SessionManager;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+/**
+ * LevelUpController — displays the level up celebration screen.
+ *
+ * The previous screen sets the static fields before loading
+ * this screen so it knows which level was reached.
+ */
+public class LevelUpController implements Initializable {
+
+    @FXML private Label levelLabel;
+    @FXML private Label hpBonusLabel;
+    @FXML private Label statBonusLabel;
+    @FXML private Label messageLabel;
+
+    // ── Static data passed from QuestLogController ────────────
+    public static int   reachedLevel = 1;
+    public static String returnScreen =
+            "/fxml/QuestLog.fxml";
+
+    private final CharacterDAO characterDAO =
+            new CharacterDAO();
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        levelLabel.setText(
+                "You reached Level " + reachedLevel + "!");
+
+        // Grant bonus stats on level up
+        CharacterStats stats =
+                SessionManager.getInstance().getCurrentCharacter();
+        if (stats != null) {
+            // +2 to all stats per level up
+            stats.setStrength(stats.getStrength() + 2);
+            stats.setIntelligence(
+                    stats.getIntelligence() + 2);
+            stats.setSpirit(stats.getSpirit() + 2);
+            // +10 max HP per level
+            stats.setMaxHp(stats.getMaxHp() + 10);
+            stats.setHp(stats.getMaxHp());
+            characterDAO.update(stats);
+        }
+
+        hpBonusLabel.setText("+" + 10 + " Max HP");
+        statBonusLabel.setText("+2 All Stats");
+        messageLabel.setText(getLevelMessage(reachedLevel));
+    }
+
+    @FXML
+    private void handleContinue() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(returnScreen));
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage)
+                    levelLabel.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private String getLevelMessage(int level) {
+        return switch (level) {
+            case 2  -> "The journey begins. Keep pushing!";
+            case 3  -> "Three levels deep. You're unstoppable!";
+            case 4  -> "Level 4! Your legend spreads across the land.";
+            case 5  -> "Halfway to a true warrior. Impressive!";
+            case 10 -> "Level 10! You are a seasoned adventurer.";
+            case 20 -> "Level 20! A true champion of TaskKnight!";
+            default -> level >= 10
+                    ? "Level " + level + "! Few warriors reach this height."
+                    : "Your legend grows stronger every day!";
+        };
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/controller/QuestLogController.java">
+package com.taskknight.controller;
+
+import com.taskknight.model.Quest;
+import com.taskknight.model.Quest.QuestStatus;
+import com.taskknight.service.QuestService;
+import com.taskknight.util.SessionManager;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.List;
+import java.util.ResourceBundle;
+import java.util.stream.Collectors;
+
+/**
+ * QuestLogController — drives the Quest Log screen.
+ * Shows all quests with filter tabs and complete/delete actions.
+ */
+public class QuestLogController implements Initializable {
+
+    @FXML private VBox  questContainer;
+    @FXML private Label emptyLabel;
+    @FXML private Label goldLabel;
+    @FXML private Label usernameLabel;
+    @FXML private Label summaryLabel;
+
+    private final QuestService questService = new QuestService();
+    private List<Quest> allQuests;
+    private String currentFilter = "ALL";
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        var user = SessionManager.getInstance().getCurrentUser();
+        var stats = SessionManager.getInstance()
+                .getCurrentCharacter();
+        if (user != null) {
+            usernameLabel.setText(user.getUsername());
+            goldLabel.setText("Gold: " + stats.getGold());
+            loadQuests();
+        }
+    }
+
+    private void loadQuests() {
+        int userId = SessionManager.getInstance()
+                .getCurrentUser().getId();
+        allQuests = questService.getAllQuests(userId);
+        applyFilter(currentFilter);
+
+        long active = allQuests.stream()
+                .filter(q -> q.getStatus() == QuestStatus.ACTIVE)
+                .count();
+        summaryLabel.setText(allQuests.size()
+                + " total, " + active + " active");
+    }
+
+    private void applyFilter(String filter) {
+        currentFilter = filter;
+        List<Quest> filtered = switch (filter) {
+            case "ACTIVE" -> allQuests.stream()
+                    .filter(q -> q.getStatus() == QuestStatus.ACTIVE)
+                    .collect(Collectors.toList());
+            case "COMPLETED" -> allQuests.stream()
+                    .filter(q -> q.getStatus() == QuestStatus.COMPLETED)
+                    .collect(Collectors.toList());
+            default -> allQuests;
+        };
+        renderQuests(filtered);
+    }
+
+    private void renderQuests(List<Quest> quests) {
+        questContainer.getChildren().clear();
+
+        if (quests.isEmpty()) {
+            emptyLabel.setText(currentFilter.equals("ALL")
+                    ? "No quests yet. Create your first quest!"
+                    : "No " + currentFilter.toLowerCase()
+                    + " quests.");
+            questContainer.getChildren().add(emptyLabel);
+            return;
+        }
+
+        for (Quest q : quests) {
+            questContainer.getChildren().add(buildRow(q));
+        }
+    }
+
+    private HBox buildRow(Quest quest) {
+        HBox row = new HBox(12);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.getStyleClass().add("quest-card");
+
+        // ── Left: title + meta ────────────────────────────────
+        VBox info = new VBox(4);
+        HBox.setHgrow(info, Priority.ALWAYS);
+
+        Label title = new Label(quest.getTitle());
+        title.getStyleClass().add("quest-title");
+
+        HBox meta = new HBox(10);
+        Label type = new Label(quest.getType().name());
+        type.getStyleClass().add(getBadge(quest));
+
+        Label cat = new Label(quest.getCategory().name());
+        cat.getStyleClass().add("quest-meta");
+
+        Label rewards = new Label("XP: " + quest.getEffectiveXP()
+                + "  Gold: " + quest.getEffectiveGold());
+        rewards.getStyleClass().add("quest-meta");
+
+        meta.getChildren().addAll(type, cat, rewards);
+        info.getChildren().addAll(title, meta);
+
+        // Status badge
+        Label statusBadge = new Label(
+                quest.getStatus().name());
+        statusBadge.setStyle(getStatusStyle(quest));
+
+        // ── Right: action buttons ─────────────────────────────
+        HBox buttons = new HBox(8);
+        buttons.setAlignment(Pos.CENTER_RIGHT);
+
+        if (quest.getStatus() == QuestStatus.ACTIVE) {
+            Button completeBtn = new Button("Complete");
+            completeBtn.setStyle(
+                    "-fx-background-color:#1A4A3A;" +
+                            "-fx-text-fill:#4CAF82;" +
+                            "-fx-background-radius:6px;" +
+                            "-fx-font-size:12px;" +
+                            "-fx-padding:6px 14px;" +
+                            "-fx-cursor:hand;");
+            completeBtn.setOnAction(e -> {
+                QuestService.QuestResult result =
+                        questService.completeQuest(quest.getId());
+
+                if (result.leveledUp()) {
+                    // Show level up screen
+                    LevelUpController.reachedLevel = result.newLevel();
+                    LevelUpController.returnScreen =
+                            "/fxml/QuestLog.fxml";
+                    load("/fxml/LevelUp.fxml");
+                } else {
+                    loadQuests();
+                }
+            });
+            buttons.getChildren().add(completeBtn);
+        }
+
+        Button deleteBtn = new Button("Delete");
+        deleteBtn.setStyle(
+                "-fx-background-color:#4A1A1A;" +
+                        "-fx-text-fill:#E05555;" +
+                        "-fx-background-radius:6px;" +
+                        "-fx-font-size:12px;" +
+                        "-fx-padding:6px 14px;" +
+                        "-fx-cursor:hand;");
+        deleteBtn.setOnAction(e -> {
+            questService.deleteQuest(quest.getId());
+            loadQuests();
+        });
+        buttons.getChildren().add(deleteBtn);
+
+        row.getChildren().addAll(info, statusBadge, buttons);
+        return row;
+    }
+
+    // ── Filter handlers ───────────────────────────────────────
+
+    @FXML private void filterAll()       { applyFilter("ALL"); }
+    @FXML private void filterActive()    { applyFilter("ACTIVE"); }
+    @FXML private void filterCompleted() { applyFilter("COMPLETED"); }
+
+    // ── Navigation ────────────────────────────────────────────
+
+    @FXML private void showDashboard() { load("/fxml/Dashboard.fxml"); }
+    @FXML private void showQuestLog()  { /* already here */ }
+    @FXML
+    private void showTavern() {
+        load("/fxml/Tavern.fxml");
+    }    { /* Phase 8 */ }
+    @FXML private void showTimer()     { /* Phase 6 */ }
+
+    @FXML
+    private void showAddQuest() {
+        load("/fxml/AddQuest.fxml");
+    }
+
+    private void load(String path) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(path));
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage)
+                    questContainer.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // ── Helpers ───────────────────────────────────────────────
+
+    private String getBadge(Quest q) {
+        return switch (q.getType()) {
+            case DAILY    -> "badge-daily";
+            case EPIC     -> "badge-epic";
+            case STANDARD -> "badge-standard";
+        };
+    }
+
+    private String getStatusStyle(Quest q) {
+        return switch (q.getStatus()) {
+            case ACTIVE    ->
+                    "-fx-text-fill:#4CAF82; -fx-font-size:12px;";
+            case COMPLETED ->
+                    "-fx-text-fill:#C0A060; -fx-font-size:12px;";
+            case FAILED    ->
+                    "-fx-text-fill:#E05555; -fx-font-size:12px;";
+        };
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/controller/TavernController.java">
+package com.taskknight.controller;
+
+import com.taskknight.model.Reward;
+import com.taskknight.service.TavernService;
+import com.taskknight.util.SessionManager;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.List;
+import java.util.ResourceBundle;
+
+/**
+ * TavernController — drives the Tavern reward shop.
+ */
+public class TavernController implements Initializable {
+
+    @FXML private Label  goldLabel;
+    @FXML private Label  usernameLabel;
+    @FXML private VBox   rewardContainer;
+    @FXML private Label  emptyLabel;
+    @FXML private Label  notificationLabel;
+
+    // Add reward form fields
+    @FXML private VBox      addRewardForm;
+    @FXML private TextField rewardTitleField;
+    @FXML private TextField rewardCostField;
+    @FXML private TextField rewardDescField;
+    @FXML private Label     formMessageLabel;
+
+    private final TavernService tavernService =
+            new TavernService();
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        var user  = SessionManager.getInstance()
+                .getCurrentUser();
+        var stats = SessionManager.getInstance()
+                .getCurrentCharacter();
+        if (user != null) {
+            usernameLabel.setText(user.getUsername());
+            goldLabel.setText(
+                    String.valueOf(stats.getGold()));
+            loadRewards();
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  LOAD & RENDER REWARDS
+    // ─────────────────────────────────────────────────────────
+
+    private void loadRewards() {
+        int userId = SessionManager.getInstance()
+                .getCurrentUser().getId();
+        List<Reward> rewards =
+                tavernService.getAllRewards(userId);
+
+        rewardContainer.getChildren().clear();
+
+        if (rewards.isEmpty()) {
+            rewardContainer.getChildren().add(emptyLabel);
+            return;
+        }
+
+        for (Reward r : rewards) {
+            rewardContainer.getChildren()
+                    .add(buildRewardCard(r));
+        }
+    }
+
+    private HBox buildRewardCard(Reward reward) {
+        HBox card = new HBox(12);
+        card.setAlignment(Pos.CENTER_LEFT);
+        card.getStyleClass().add("quest-card");
+
+        // ── Info section ──────────────────────────────────────
+        VBox info = new VBox(4);
+        HBox.setHgrow(info, Priority.ALWAYS);
+
+        Label title = new Label(reward.getTitle());
+        title.getStyleClass().add("quest-title");
+
+        HBox meta = new HBox(12);
+        Label cost = new Label(
+                reward.getGoldCost() + " Gold");
+        cost.getStyleClass().add("quest-gold");
+        cost.setStyle(
+                "-fx-font-size:14px; -fx-font-weight:bold;"
+                        + "-fx-text-fill:#C0A060;");
+
+        if (reward.getDescription() != null
+                && !reward.getDescription().isBlank()) {
+            Label desc = new Label(
+                    reward.getDescription());
+            desc.getStyleClass().add("quest-meta");
+            meta.getChildren().addAll(cost, desc);
+        } else {
+            meta.getChildren().add(cost);
+        }
+
+        info.getChildren().addAll(title, meta);
+
+        // ── Status / Buttons ──────────────────────────────────
+        HBox buttons = new HBox(8);
+        buttons.setAlignment(Pos.CENTER_RIGHT);
+
+        if (reward.isRedeemed()) {
+            Label redeemed = new Label("Redeemed");
+            redeemed.setStyle(
+                    "-fx-text-fill:#4CAF82;"
+                            + "-fx-font-size:13px;");
+            buttons.getChildren().add(redeemed);
+        } else {
+            // Check if player can afford it
+            int playerGold = SessionManager.getInstance()
+                    .getCurrentCharacter().getGold();
+            boolean canAfford =
+                    playerGold >= reward.getGoldCost();
+
+            Button redeemBtn = new Button(
+                    "Redeem (" + reward.getGoldCost()
+                            + " Gold)");
+            redeemBtn.setStyle(
+                    "-fx-background-color:"
+                            + (canAfford ? "#2A1F0A" : "#1A1A2A")
+                            + "; -fx-text-fill:"
+                            + (canAfford ? "#C0A060" : "#4A6A8A")
+                            + "; -fx-background-radius:6px;"
+                            + "-fx-font-size:12px;"
+                            + "-fx-padding:6px 14px;"
+                            + "-fx-cursor:"
+                            + (canAfford ? "hand" : "default") + ";");
+            redeemBtn.setDisable(!canAfford);
+
+            redeemBtn.setOnAction(e -> {
+                TavernService.TavernResult result =
+                        tavernService.redeemReward(
+                                reward.getId(),
+                                reward.getGoldCost());
+                showNotification(
+                        result.message(),
+                        result.success());
+                // Refresh gold display
+                goldLabel.setText(String.valueOf(
+                        SessionManager.getInstance()
+                                .getCurrentCharacter().getGold()));
+                loadRewards();
+            });
+            buttons.getChildren().add(redeemBtn);
+        }
+
+        Button deleteBtn = new Button("Delete");
+        deleteBtn.setStyle(
+                "-fx-background-color:#2A1A1A;"
+                        + "-fx-text-fill:#E05555;"
+                        + "-fx-background-radius:6px;"
+                        + "-fx-font-size:12px;"
+                        + "-fx-padding:6px 14px;"
+                        + "-fx-cursor:hand;");
+        deleteBtn.setOnAction(e -> {
+            tavernService.deleteReward(reward.getId());
+            loadRewards();
+        });
+        buttons.getChildren().add(deleteBtn);
+
+        card.getChildren().addAll(info, buttons);
+        return card;
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  ADD REWARD FORM
+    // ─────────────────────────────────────────────────────────
+
+    @FXML
+    private void showAddReward() {
+        addRewardForm.setVisible(true);
+        addRewardForm.setManaged(true);
+        rewardTitleField.requestFocus();
+    }
+
+    @FXML
+    private void hideAddReward() {
+        addRewardForm.setVisible(false);
+        addRewardForm.setManaged(false);
+        clearForm();
+    }
+
+    @FXML
+    private void handleSaveReward() {
+        String title = rewardTitleField.getText();
+        String costText = rewardCostField.getText();
+        String desc = rewardDescField.getText();
+
+        if (title == null || title.isBlank()) {
+            formMessageLabel.setText(
+                    "Please enter a reward title.");
+            return;
+        }
+
+        int cost;
+        try {
+            cost = Integer.parseInt(costText.trim());
+        } catch (NumberFormatException e) {
+            formMessageLabel.setText(
+                    "Gold cost must be a number.");
+            return;
+        }
+
+        TavernService.TavernResult result =
+                tavernService.addReward(title, desc, cost);
+
+        if (result.success()) {
+            hideAddReward();
+            showNotification(result.message(), true);
+            loadRewards();
+        } else {
+            formMessageLabel.setText(result.message());
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  HELPERS
+    // ─────────────────────────────────────────────────────────
+
+    private void showNotification(String msg,
+                                  boolean success) {
+        notificationLabel.setStyle(
+                "-fx-text-fill:"
+                        + (success ? "#4CAF82" : "#E05555")
+                        + "; -fx-font-size:14px;");
+        notificationLabel.setText(msg);
+
+        // Auto-clear after 3 seconds
+        new Thread(() -> {
+            try { Thread.sleep(3000); }
+            catch (InterruptedException ignored) {}
+            javafx.application.Platform.runLater(
+                    () -> notificationLabel.setText(""));
+        }).start();
+    }
+
+    private void clearForm() {
+        rewardTitleField.clear();
+        rewardCostField.clear();
+        rewardDescField.clear();
+        formMessageLabel.setText("");
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  NAVIGATION
+    // ─────────────────────────────────────────────────────────
+
+    @FXML private void showDashboard() {
+        load("/fxml/Dashboard.fxml"); }
+    @FXML private void showQuestLog()  {
+        load("/fxml/QuestLog.fxml");  }
+    @FXML private void showTavern()    { /* here */      }
+    @FXML private void showTimer()     {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/fxml/TimerOverlay.fxml"));
+            Stage s = new Stage();
+            s.setScene(new Scene(loader.load()));
+            s.setAlwaysOnTop(true);
+            s.setTitle("Focus Timer");
+            s.show();
+        } catch (IOException e) { e.printStackTrace(); }
+    }
+
+    private void load(String path) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(path));
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage)
+                    goldLabel.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) { e.printStackTrace(); }
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/controller/TimerController.java">
+package com.taskknight.controller;
+
+import com.taskknight.timer.TimerService;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+import javafx.stage.Stage;
+
+import java.net.URL;
+import java.util.ResourceBundle;
+
+/**
+ * TimerController — drives the floating Pomodoro timer.
+ *
+ * The timer runs on a background thread (TimerService).
+ * This controller binds UI elements to observable properties
+ * so they update automatically without blocking the UI thread.
+ */
+public class TimerController implements Initializable {
+
+    @FXML private Label       timeLabel;
+    @FXML private Label       stateLabel;
+    @FXML private Label       pomodoroCountLabel;
+    @FXML private ProgressBar timerProgress;
+
+    // Single shared instance so timer survives
+    // screen navigation
+    private static final TimerService timerService =
+            new TimerService();
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+
+        // Bind labels directly to timer properties
+        timeLabel.textProperty().bind(
+                timerService.timeDisplayProperty());
+        stateLabel.textProperty().bind(
+                timerService.stateDisplayProperty());
+
+        // Bind pomodoro count label
+        timerService.pomodoroCountProperty().addListener(
+                (obs, old, val) ->
+                        pomodoroCountLabel.setText(
+                                "Pomodoros: " + val.intValue()));
+
+        // Bind progress bar to seconds remaining
+        timerService.secondsLeftProperty().addListener(
+                (obs, old, val) -> {
+                    int total = stateLabel.getText()
+                            .contains("Break")
+                            ? TimerService.BREAK_SECONDS
+                            : TimerService.FOCUS_SECONDS;
+                    timerProgress.setProgress(
+                            val.doubleValue() / total);
+                });
+
+        // Callbacks for when each cycle finishes
+        timerService.setOnFocusComplete(() -> {
+            stateLabel.setText("Break Time!");
+            System.out.println("[Timer] Focus done. Break!");
+        });
+
+        timerService.setOnBreakComplete(() -> {
+            stateLabel.setText("Ready");
+            System.out.println("[Timer] Break done. Ready!");
+        });
+    }
+
+    @FXML
+    private void handleStart() {
+        TimerService.TimerState state =
+                timerService.getState();
+        if (state == TimerService.TimerState.IDLE) {
+            timerService.start();
+            stateLabel.setText("Focus!");
+        } else if (state ==
+                TimerService.TimerState.PAUSED) {
+            timerService.resume();
+            stateLabel.setText("Focus!");
+        }
+    }
+
+    @FXML
+    private void handlePause() {
+        timerService.pause();
+    }
+
+    @FXML
+    private void handleReset() {
+        timerService.reset();
+    }
+
+    @FXML
+    private void handleClose() {
+        Stage stage = (Stage)
+                timeLabel.getScene().getWindow();
+        stage.close();
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/dao/ActivityLogDAO.java">
+package com.taskknight.dao;
+
+import com.taskknight.db.DatabaseManager;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+/**
+ * ActivityLogDAO — records every significant game event.
+ * Used for history tracking and future analytics.
+ */
+public class ActivityLogDAO {
+
+    private final Connection conn;
+
+    public ActivityLogDAO() {
+        this.conn = DatabaseManager.getInstance().getConnection();
+    }
+
+    /**
+     * Logs any event for a user.
+     * eventType examples: QUEST_COMPLETE, LEVEL_UP,
+     *                     PENALTY, REDEEM, LOGIN
+     */
+    public void log(int userId, String eventType,
+                    String details) {
+        String sql = """
+            INSERT INTO activity_logs
+                (user_id, event_type, details)
+            VALUES (?, ?, ?)
+            """;
+        try (PreparedStatement ps =
+                     conn.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ps.setString(2, eventType);
+            ps.setString(3, details);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.err.println("[ActivityLog] Failed: "
+                    + e.getMessage());
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/dao/CharacterDAO.java">
+package com.taskknight.dao;
+
+import com.taskknight.db.DatabaseManager;
+import com.taskknight.model.CharacterStats;
+import com.taskknight.model.CharacterStats.AvatarState;
+
+import java.sql.*;
+
+/**
+ * CharacterDAO — all DB operations for the characters table.
+ *
+ * Methods:
+ *   insert()        — create character for new user
+ *   findByUserId()  — load character stats for dashboard
+ *   update()        — save XP, HP, gold, stats changes
+ */
+public class CharacterDAO {
+
+    private final Connection conn;
+
+    public CharacterDAO() {
+        this.conn = DatabaseManager.getInstance().getConnection();
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  INSERT — Create character for a new user
+    // ─────────────────────────────────────────────────────────
+
+    /**
+     * Creates a fresh character record for a newly registered user.
+     * All stats start at default values defined in CharacterStats().
+     */
+    public int insert(CharacterStats stats) {
+        String sql = """
+            INSERT INTO characters
+              (user_id, level, current_xp, xp_to_next,
+               hp, max_hp, gold,
+               strength, intelligence, spirit, avatar_state)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """;
+
+        try (PreparedStatement ps = conn.prepareStatement(
+                sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setInt(1,    stats.getUserId());
+            ps.setInt(2,    stats.getLevel());
+            ps.setInt(3,    stats.getCurrentXP());
+            ps.setInt(4,    stats.getXpToNext());
+            ps.setInt(5,    stats.getHp());
+            ps.setInt(6,    stats.getMaxHp());
+            ps.setInt(7,    stats.getGold());
+            ps.setInt(8,    stats.getStrength());
+            ps.setInt(9,    stats.getIntelligence());
+            ps.setInt(10,   stats.getSpirit());
+            ps.setString(11, stats.getAvatarState().name());
+            ps.executeUpdate();
+
+            ResultSet keys = ps.getGeneratedKeys();
+            if (keys.next()) {
+                int newId = keys.getInt(1);
+                stats.setId(newId);
+                System.out.println("[CharacterDAO] Created character"
+                        + " for userId=" + stats.getUserId());
+                return newId;
+            }
+
+        } catch (SQLException e) {
+            System.err.println("[CharacterDAO] Insert failed: "
+                    + e.getMessage());
+        }
+        return -1;
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  SELECT — Load character by userId
+    // ─────────────────────────────────────────────────────────
+
+    /**
+     * Loads the character stats for the logged-in user.
+     * Called every time the dashboard opens.
+     */
+    public CharacterStats findByUserId(int userId) {
+        String sql = "SELECT * FROM characters WHERE user_id = ?";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return mapRow(rs);
+            }
+
+        } catch (SQLException e) {
+            System.err.println("[CharacterDAO] findByUserId failed: "
+                    + e.getMessage());
+        }
+        return null;
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  UPDATE — Save all stat changes
+    // ─────────────────────────────────────────────────────────
+
+    /**
+     * Saves the current state of a CharacterStats object to DB.
+     * Called after: quest completion, penalty, level-up, tavern.
+     */
+    public boolean update(CharacterStats stats) {
+        String sql = """
+            UPDATE characters SET
+                level        = ?,
+                current_xp   = ?,
+                xp_to_next   = ?,
+                hp           = ?,
+                max_hp       = ?,
+                gold         = ?,
+                strength     = ?,
+                intelligence = ?,
+                spirit       = ?,
+                avatar_state = ?
+            WHERE user_id = ?
+            """;
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1,    stats.getLevel());
+            ps.setInt(2,    stats.getCurrentXP());
+            ps.setInt(3,    stats.getXpToNext());
+            ps.setInt(4,    stats.getHp());
+            ps.setInt(5,    stats.getMaxHp());
+            ps.setInt(6,    stats.getGold());
+            ps.setInt(7,    stats.getStrength());
+            ps.setInt(8,    stats.getIntelligence());
+            ps.setInt(9,    stats.getSpirit());
+            ps.setString(10, stats.getAvatarState().name());
+            ps.setInt(11,   stats.getUserId());
+
+            int rows = ps.executeUpdate();
+            return rows > 0;
+
+        } catch (SQLException e) {
+            System.err.println("[CharacterDAO] Update failed: "
+                    + e.getMessage());
+        }
+        return false;
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  PRIVATE HELPER
+    // ─────────────────────────────────────────────────────────
+
+    private CharacterStats mapRow(ResultSet rs) throws SQLException {
+        CharacterStats stats = new CharacterStats();
+        stats.setId(rs.getInt("id"));
+        stats.setUserId(rs.getInt("user_id"));
+        stats.setLevel(rs.getInt("level"));
+        stats.setCurrentXP(rs.getInt("current_xp"));
+        stats.setXpToNext(rs.getInt("xp_to_next"));
+        stats.setHp(rs.getInt("hp"));
+        stats.setMaxHp(rs.getInt("max_hp"));
+        stats.setGold(rs.getInt("gold"));
+        stats.setStrength(rs.getInt("strength"));
+        stats.setIntelligence(rs.getInt("intelligence"));
+        stats.setSpirit(rs.getInt("spirit"));
+        stats.setAvatarState(
+                AvatarState.valueOf(rs.getString("avatar_state"))
+        );
+        return stats;
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/dao/QuestDAO.java">
+package com.taskknight.dao;
+
+import com.taskknight.db.DatabaseManager;
+import com.taskknight.model.Quest;
+import com.taskknight.model.Quest.*;
+
+import java.sql.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * QuestDAO — all DB operations for the quests table.
+ */
+public class QuestDAO {
+
+    private final Connection conn;
+
+    public QuestDAO() {
+        this.conn = DatabaseManager.getInstance().getConnection();
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  INSERT
+    // ─────────────────────────────────────────────────────────
+
+    public int insert(Quest quest) {
+        String sql = """
+            INSERT INTO quests
+              (user_id, title, description, type, category,
+               status, xp_reward, gold_reward, difficulty, deadline)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """;
+
+        try (PreparedStatement ps = conn.prepareStatement(
+                sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setInt(1,    quest.getUserId());
+            ps.setString(2, quest.getTitle());
+            ps.setString(3, quest.getDescription());
+            ps.setString(4, quest.getType().name());
+            ps.setString(5, quest.getCategory().name());
+            ps.setString(6, quest.getStatus().name());
+            ps.setInt(7,    quest.getXpReward());
+            ps.setInt(8,    quest.getGoldReward());
+            ps.setInt(9,    quest.getDifficulty());
+            ps.setString(10, quest.getDeadline() != null
+                    ? quest.getDeadline().toString() : null);
+            ps.executeUpdate();
+
+            ResultSet keys = ps.getGeneratedKeys();
+            if (keys.next()) {
+                int newId = keys.getInt(1);
+                quest.setId(newId);
+                return newId;
+            }
+
+        } catch (SQLException e) {
+            System.err.println("[QuestDAO] Insert failed: "
+                    + e.getMessage());
+        }
+        return -1;
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  SELECT — All active quests for a user
+    // ─────────────────────────────────────────────────────────
+
+    public List<Quest> findActiveByUserId(int userId) {
+        String sql = """
+            SELECT * FROM quests
+            WHERE user_id = ? AND status = 'ACTIVE'
+            ORDER BY deadline ASC
+            """;
+        return queryList(sql, userId);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  SELECT — All quests (for quest log screen)
+    // ─────────────────────────────────────────────────────────
+
+    public List<Quest> findAllByUserId(int userId) {
+        String sql = """
+            SELECT * FROM quests
+            WHERE user_id = ?
+            ORDER BY id DESC
+            """;
+        return queryList(sql, userId);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  SELECT — Daily quests (for daily reset check)
+    // ─────────────────────────────────────────────────────────
+
+    public List<Quest> findDailyByUserId(int userId) {
+        String sql = """
+            SELECT * FROM quests
+            WHERE user_id = ? AND type = 'DAILY'
+            """;
+        return queryList(sql, userId);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  UPDATE — Mark quest as completed
+    // ─────────────────────────────────────────────────────────
+
+    public boolean markCompleted(int questId) {
+        String sql = """
+            UPDATE quests SET
+                status       = 'COMPLETED',
+                completed_at = datetime('now')
+            WHERE id = ?
+            """;
+        return executeUpdate(sql, questId);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  UPDATE — Mark quest as failed (penalty trigger)
+    // ─────────────────────────────────────────────────────────
+
+    public boolean markFailed(int questId) {
+        String sql = "UPDATE quests SET status = 'FAILED' WHERE id = ?";
+        return executeUpdate(sql, questId);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  UPDATE — Reset daily quest
+    // ─────────────────────────────────────────────────────────
+
+    public boolean resetDaily(int questId) {
+        String sql = """
+            UPDATE quests SET
+                status        = 'ACTIVE',
+                completed_at  = NULL,
+                last_reset_at = datetime('now')
+            WHERE id = ?
+            """;
+        return executeUpdate(sql, questId);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  DELETE
+    // ─────────────────────────────────────────────────────────
+
+    public boolean delete(int questId) {
+        String sql = "DELETE FROM quests WHERE id = ?";
+        return executeUpdate(sql, questId);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  PRIVATE HELPERS
+    // ─────────────────────────────────────────────────────────
+
+    private List<Quest> queryList(String sql, int userId) {
+        List<Quest> list = new ArrayList<>();
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(mapRow(rs));
+            }
+        } catch (SQLException e) {
+            System.err.println("[QuestDAO] Query failed: "
+                    + e.getMessage());
+        }
+        return list;
+    }
+
+    private boolean executeUpdate(String sql, int id) {
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("[QuestDAO] Update failed: "
+                    + e.getMessage());
+        }
+        return false;
+    }
+
+    private Quest mapRow(ResultSet rs) throws SQLException {
+        Quest q = new Quest();
+        q.setId(rs.getInt("id"));
+        q.setUserId(rs.getInt("user_id"));
+        q.setTitle(rs.getString("title"));
+        q.setDescription(rs.getString("description"));
+        q.setType(QuestType.valueOf(rs.getString("type")));
+        q.setCategory(QuestCategory.valueOf(rs.getString("category")));
+        q.setStatus(QuestStatus.valueOf(rs.getString("status")));
+        q.setXpReward(rs.getInt("xp_reward"));
+        q.setGoldReward(rs.getInt("gold_reward"));
+        q.setDifficulty(rs.getInt("difficulty"));
+
+        String deadline = rs.getString("deadline");
+        if (deadline != null)
+            q.setDeadline(LocalDateTime.parse(
+                    deadline.replace(" ", "T")));
+
+        String completedAt = rs.getString("completed_at");
+        if (completedAt != null)
+            q.setCompletedAt(LocalDateTime.parse(
+                    completedAt.replace(" ", "T")));
+
+        return q;
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/dao/RewardDAO.java">
+package com.taskknight.dao;
+
+import com.taskknight.db.DatabaseManager;
+import com.taskknight.model.Reward;
+
+import java.sql.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * RewardDAO — all DB operations for the rewards table.
+ */
+public class RewardDAO {
+
+    private final Connection conn;
+
+    public RewardDAO() {
+        this.conn = DatabaseManager.getInstance()
+                .getConnection();
+    }
+
+    // ── INSERT ────────────────────────────────────────────────
+
+    public int insert(Reward reward) {
+        String sql = """
+            INSERT INTO rewards
+                (user_id, title, description, gold_cost)
+            VALUES (?, ?, ?, ?)
+            """;
+        try (PreparedStatement ps = conn.prepareStatement(
+                sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setInt(1,    reward.getUserId());
+            ps.setString(2, reward.getTitle());
+            ps.setString(3, reward.getDescription());
+            ps.setInt(4,    reward.getGoldCost());
+            ps.executeUpdate();
+            ResultSet keys = ps.getGeneratedKeys();
+            if (keys.next()) {
+                int id = keys.getInt(1);
+                reward.setId(id);
+                return id;
+            }
+        } catch (SQLException e) {
+            System.err.println("[RewardDAO] Insert: "
+                    + e.getMessage());
+        }
+        return -1;
+    }
+
+    // ── SELECT all for user ───────────────────────────────────
+
+    public List<Reward> findByUserId(int userId) {
+        String sql = """
+            SELECT * FROM rewards
+            WHERE user_id = ?
+            ORDER BY redeemed ASC, gold_cost ASC
+            """;
+        List<Reward> list = new ArrayList<>();
+        try (PreparedStatement ps =
+                     conn.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) list.add(mapRow(rs));
+        } catch (SQLException e) {
+            System.err.println("[RewardDAO] findByUserId: "
+                    + e.getMessage());
+        }
+        return list;
+    }
+
+    // ── SELECT available (not redeemed) ──────────────────────
+
+    public List<Reward> findAvailableByUserId(int userId) {
+        String sql = """
+            SELECT * FROM rewards
+            WHERE user_id = ? AND redeemed = 0
+            ORDER BY gold_cost ASC
+            """;
+        List<Reward> list = new ArrayList<>();
+        try (PreparedStatement ps =
+                     conn.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) list.add(mapRow(rs));
+        } catch (SQLException e) {
+            System.err.println("[RewardDAO] findAvailable: "
+                    + e.getMessage());
+        }
+        return list;
+    }
+
+    // ── REDEEM ────────────────────────────────────────────────
+
+    public boolean redeem(int rewardId) {
+        String sql = """
+            UPDATE rewards SET
+                redeemed    = 1,
+                redeemed_at = datetime('now')
+            WHERE id = ?
+            """;
+        try (PreparedStatement ps =
+                     conn.prepareStatement(sql)) {
+            ps.setInt(1, rewardId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("[RewardDAO] Redeem: "
+                    + e.getMessage());
+        }
+        return false;
+    }
+
+    // ── DELETE ────────────────────────────────────────────────
+
+    public boolean delete(int rewardId) {
+        String sql = "DELETE FROM rewards WHERE id = ?";
+        try (PreparedStatement ps =
+                     conn.prepareStatement(sql)) {
+            ps.setInt(1, rewardId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("[RewardDAO] Delete: "
+                    + e.getMessage());
+        }
+        return false;
+    }
+
+    // ── PRIVATE HELPER ────────────────────────────────────────
+
+    private Reward mapRow(ResultSet rs)
+            throws SQLException {
+        Reward r = new Reward();
+        r.setId(rs.getInt("id"));
+        r.setUserId(rs.getInt("user_id"));
+        r.setTitle(rs.getString("title"));
+        r.setDescription(rs.getString("description"));
+        r.setGoldCost(rs.getInt("gold_cost"));
+        r.setRedeemed(rs.getInt("redeemed") == 1);
+        String redAt = rs.getString("redeemed_at");
+        if (redAt != null)
+            r.setRedeemedAt(LocalDateTime.parse(
+                    redAt.replace(" ", "T")));
+        return r;
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/dao/UserDAO.java">
+package com.taskknight.dao;
+
+import com.taskknight.db.DatabaseManager;
+import com.taskknight.model.User;
+
+import java.sql.*;
+import java.time.LocalDateTime;
+
+/**
+ * UserDAO — handles all database operations for the users table.
+ *
+ * Methods:
+ *   insert()       — register a new user
+ *   findByUsername() — used during login
+ *   findById()     — load a user by their ID
+ *   usernameExists() — check before registration
+ */
+public class UserDAO {
+
+    private final Connection conn;
+
+    public UserDAO() {
+        this.conn = DatabaseManager.getInstance().getConnection();
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  INSERT — Register new user
+    // ─────────────────────────────────────────────────────────
+
+    /**
+     * Inserts a new user into the database.
+     * Returns the auto-generated ID, or -1 if it failed.
+     */
+    public int insert(User user) {
+        String sql = """
+            INSERT INTO users (username, password_hash, salt)
+            VALUES (?, ?, ?)
+            """;
+
+        try (PreparedStatement ps = conn.prepareStatement(
+                sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setString(1, user.getUsername());
+            ps.setString(2, user.getPasswordHash());
+            ps.setString(3, user.getSalt());
+            ps.executeUpdate();
+
+            // Get the auto-generated ID back
+            ResultSet keys = ps.getGeneratedKeys();
+            if (keys.next()) {
+                int newId = keys.getInt(1);
+                user.setId(newId);
+                System.out.println("[UserDAO] Inserted user: "
+                        + user.getUsername() + " (id=" + newId + ")");
+                return newId;
+            }
+
+        } catch (SQLException e) {
+            System.err.println("[UserDAO] Insert failed: "
+                    + e.getMessage());
+        }
+        return -1;
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  SELECT — Find by username (used at login)
+    // ─────────────────────────────────────────────────────────
+
+    /**
+     * Finds a user by their username.
+     * Returns null if not found.
+     */
+    public User findByUsername(String username) {
+        String sql = "SELECT * FROM users WHERE username = ?";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, username);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return mapRow(rs);
+            }
+
+        } catch (SQLException e) {
+            System.err.println("[UserDAO] findByUsername failed: "
+                    + e.getMessage());
+        }
+        return null;
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  SELECT — Find by ID
+    // ─────────────────────────────────────────────────────────
+
+    /**
+     * Finds a user by their ID.
+     * Returns null if not found.
+     */
+    public User findById(int id) {
+        String sql = "SELECT * FROM users WHERE id = ?";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return mapRow(rs);
+            }
+
+        } catch (SQLException e) {
+            System.err.println("[UserDAO] findById failed: "
+                    + e.getMessage());
+        }
+        return null;
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  CHECK — Does username already exist?
+    // ─────────────────────────────────────────────────────────
+
+    /**
+     * Returns true if the username is already taken.
+     * Used during registration validation.
+     */
+    public boolean usernameExists(String username) {
+        String sql = "SELECT COUNT(*) FROM users WHERE username = ?";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, username);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+
+        } catch (SQLException e) {
+            System.err.println("[UserDAO] usernameExists failed: "
+                    + e.getMessage());
+        }
+        return false;
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  PRIVATE HELPER — Map a ResultSet row to a User object
+    // ─────────────────────────────────────────────────────────
+
+    private User mapRow(ResultSet rs) throws SQLException {
+        User user = new User();
+        user.setId(rs.getInt("id"));
+        user.setUsername(rs.getString("username"));
+        user.setPasswordHash(rs.getString("password_hash"));
+        user.setSalt(rs.getString("salt"));
+
+        String createdAt = rs.getString("created_at");
+        if (createdAt != null) {
+            user.setCreatedAt(LocalDateTime.parse(
+                    createdAt.replace(" ", "T")
+            ));
+        }
+        return user;
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/db/DatabaseManager.java">
+package com.taskknight.db;
+
+import java.io.File;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+/**
+ * DatabaseManager — Singleton
+ *
+ * Responsibilities:
+ *   1. Create the SQLite database file on first run
+ *   2. Provide a Connection object to all DAO classes
+ *   3. Create all tables if they don't already exist
+ *
+ * Singleton pattern ensures only ONE connection exists
+ * at a time throughout the entire application lifecycle.
+ */
+public class DatabaseManager {
+
+    // ── The database file will be created at:
+    //    C:\Users\<you>\AppData\Roaming\TaskKnight\taskknight.db
+    private static final String DB_FOLDER =
+            System.getProperty("user.home") + File.separator +
+                    "AppData" + File.separator + "Roaming" + File.separator +
+                    "TaskKnight";
+
+    private static final String DB_PATH =
+            DB_FOLDER + File.separator + "taskknight.db";
+
+    private static final String DB_URL =
+            "jdbc:sqlite:" + DB_PATH;
+
+    // ── Singleton instance ────────────────────────────────────
+    private static DatabaseManager instance;
+    private Connection connection;
+
+    // ── Private constructor — no one can call new DatabaseManager()
+    private DatabaseManager() {
+        initializeDatabase();
+    }
+
+    /**
+     * Returns the single instance of DatabaseManager.
+     * Creates it on first call (lazy initialization).
+     */
+    public static DatabaseManager getInstance() {
+        if (instance == null) {
+            instance = new DatabaseManager();
+        }
+        return instance;
+    }
+
+    /**
+     * Returns the active SQLite connection.
+     * All DAO classes call this to get the connection.
+     */
+    public Connection getConnection() {
+        return connection;
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  PRIVATE METHODS
+    // ─────────────────────────────────────────────────────────
+
+    /**
+     * Step 1: Ensure the folder exists.
+     * Step 2: Open (or create) the SQLite database file.
+     * Step 3: Create all tables.
+     */
+    private void initializeDatabase() {
+        try {
+            // Create the AppData folder if it doesn't exist
+            File folder = new File(DB_FOLDER);
+            if (!folder.exists()) {
+                folder.mkdirs();
+                System.out.println("[DB] Created folder: " + DB_FOLDER);
+            }
+
+            // Open connection — SQLite creates the file if missing
+            connection = DriverManager.getConnection(DB_URL);
+            System.out.println("[DB] Connected to: " + DB_PATH);
+
+            // Enable foreign key support (off by default in SQLite)
+            try (Statement stmt = connection.createStatement()) {
+                stmt.execute("PRAGMA foreign_keys = ON;");
+            }
+
+            // Create all tables
+            createTables();
+            System.out.println("[DB] All tables ready.");
+
+        } catch (SQLException e) {
+            System.err.println("[DB] FATAL: Could not initialize database.");
+            e.printStackTrace();
+            throw new RuntimeException("Database initialization failed.", e);
+        }
+    }
+
+    /**
+     * Creates all 7 tables if they do not already exist.
+     * Safe to call every time the app starts — IF NOT EXISTS
+     * means it won't wipe existing data.
+     */
+    private void createTables() throws SQLException {
+        try (Statement stmt = connection.createStatement()) {
+
+            // ── 1. USERS ──────────────────────────────────────
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS users (
+                    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username      TEXT    NOT NULL UNIQUE,
+                    password_hash TEXT    NOT NULL,
+                    salt          TEXT    NOT NULL,
+                    created_at    TEXT    DEFAULT (datetime('now'))
+                );
+            """);
+
+            // ── 2. CHARACTERS ─────────────────────────────────
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS characters (
+                    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id      INTEGER NOT NULL UNIQUE,
+                    level        INTEGER DEFAULT 1,
+                    current_xp   INTEGER DEFAULT 0,
+                    xp_to_next   INTEGER DEFAULT 100,
+                    hp           INTEGER DEFAULT 100,
+                    max_hp       INTEGER DEFAULT 100,
+                    gold         INTEGER DEFAULT 0,
+                    strength     INTEGER DEFAULT 5,
+                    intelligence INTEGER DEFAULT 5,
+                    spirit       INTEGER DEFAULT 5,
+                    avatar_state TEXT    DEFAULT 'HEALTHY',
+                    FOREIGN KEY (user_id) REFERENCES users(id)
+                );
+            """);
+
+            // ── 3. QUESTS ─────────────────────────────────────
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS quests (
+                    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id       INTEGER NOT NULL,
+                    title         TEXT    NOT NULL,
+                    description   TEXT,
+                    type          TEXT    NOT NULL,
+                    category      TEXT    NOT NULL,
+                    status        TEXT    DEFAULT 'ACTIVE',
+                    xp_reward     INTEGER DEFAULT 50,
+                    gold_reward   INTEGER DEFAULT 10,
+                    difficulty    INTEGER DEFAULT 1,
+                    deadline      TEXT,
+                    completed_at  TEXT,
+                    last_reset_at TEXT,
+                    FOREIGN KEY (user_id) REFERENCES users(id)
+                );
+            """);
+
+            // ── 4. SUBTASKS ───────────────────────────────────
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS subtasks (
+                    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                    quest_id    INTEGER NOT NULL,
+                    title       TEXT    NOT NULL,
+                    completed   INTEGER DEFAULT 0,
+                    order_index INTEGER DEFAULT 0,
+                    FOREIGN KEY (quest_id)
+                        REFERENCES quests(id)
+                        ON DELETE CASCADE
+                );
+            """);
+
+            // ── 5. INVENTORY ──────────────────────────────────
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS inventory (
+                    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id        INTEGER NOT NULL,
+                    item_name      TEXT    NOT NULL,
+                    item_type      TEXT    NOT NULL,
+                    level_required INTEGER DEFAULT 1,
+                    equipped       INTEGER DEFAULT 0,
+                    image_path     TEXT,
+                    FOREIGN KEY (user_id) REFERENCES users(id)
+                );
+            """);
+
+            // ── 6. REWARDS (Tavern) ───────────────────────────
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS rewards (
+                    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id     INTEGER NOT NULL,
+                    title       TEXT    NOT NULL,
+                    description TEXT,
+                    gold_cost   INTEGER DEFAULT 50,
+                    redeemed    INTEGER DEFAULT 0,
+                    redeemed_at TEXT,
+                    FOREIGN KEY (user_id) REFERENCES users(id)
+                );
+            """);
+
+            // ── 7. ACTIVITY LOGS ──────────────────────────────
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS activity_logs (
+                    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id    INTEGER NOT NULL,
+                    event_type TEXT    NOT NULL,
+                    details    TEXT,
+                    timestamp  TEXT    DEFAULT (datetime('now')),
+                    FOREIGN KEY (user_id) REFERENCES users(id)
+                );
+            """);
+        }
+    }
+
+    /**
+     * Call this when the application shuts down.
+     * Closes the SQLite connection cleanly.
+     */
+    public void closeConnection() {
+        try {
+            if (connection != null && !connection.isClosed()) {
+                connection.close();
+                System.out.println("[DB] Connection closed.");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/Main.java">
+package com.taskknight;
+
+import com.taskknight.db.DatabaseManager;
+import com.taskknight.service.PenaltyService;
+import com.taskknight.util.SessionManager;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+
+/**
+ * TaskKnight — Main Entry Point
+ */
+public class Main extends Application {
+
+    @Override
+    public void start(Stage primaryStage)
+            throws IOException {
+
+        // Initialize database
+        DatabaseManager.getInstance();
+
+        // Load Login screen
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/fxml/Login.fxml"));
+        Scene scene = new Scene(loader.load());
+
+        primaryStage.setTitle("TaskKnight");
+        primaryStage.setScene(scene);
+        primaryStage.setMinWidth(900);
+        primaryStage.setMinHeight(600);
+        primaryStage.centerOnScreen();
+
+        // Clean shutdown
+        primaryStage.setOnCloseRequest(e -> {
+            DatabaseManager.getInstance()
+                    .closeConnection();
+        });
+
+        primaryStage.show();
+    }
+
+    /**
+     * Called after login — checks for overdue quests
+     * and applies penalties before loading the dashboard.
+     */
+    public static void runPostLoginChecks() {
+        if (!SessionManager.getInstance().isLoggedIn())
+            return;
+
+        // Process daily quest resets
+        int userId = SessionManager.getInstance()
+                .getCurrentUser().getId();
+
+        // Check penalties
+        PenaltyService penaltyService =
+                new PenaltyService();
+        PenaltyService.PenaltyResult result =
+                penaltyService.checkAndApplyPenalties();
+
+        if (result.questsFailed() > 0) {
+            System.out.println("[Main] Penalties applied: "
+                    + result.questsFailed()
+                    + " quests failed, -"
+                    + result.totalHpLost() + " HP");
+        }
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/model/CharacterStats.java">
+package com.taskknight.model;
+
+/**
+ * Represents the RPG character stats for a user.
+ * Maps to the 'characters' table in SQLite.
+ *
+ * avatarState drives the visual appearance:
+ *   HEALTHY  — HP > 80%
+ *   TIRED    — HP between 30% and 80%
+ *   CRITICAL — HP < 30%
+ */
+public class CharacterStats {
+
+    // Avatar visual states
+    public enum AvatarState {
+        HEALTHY, TIRED, CRITICAL
+    }
+
+    private int id;
+    private int userId;
+    private int level;
+    private int currentXP;
+    private int xpToNext;
+    private int hp;
+    private int maxHp;
+    private int gold;
+    private int strength;        // boosted by FITNESS quests
+    private int intelligence;    // boosted by STUDY quests
+    private int spirit;          // boosted by SELF_CARE quests
+    private AvatarState avatarState;
+
+    // ── Constructors ──────────────────────────────────────────
+
+    public CharacterStats() {
+        // Default new character values
+        this.level        = 1;
+        this.currentXP    = 0;
+        this.xpToNext     = 100;
+        this.hp           = 100;
+        this.maxHp        = 100;
+        this.gold         = 0;
+        this.strength     = 5;
+        this.intelligence = 5;
+        this.spirit       = 5;
+        this.avatarState  = AvatarState.HEALTHY;
+    }
+
+    // ── Derived helpers ───────────────────────────────────────
+
+    /** Returns HP as a 0.0–1.0 percentage */
+    public double getHpPercent() {
+        return (double) hp / maxHp;
+    }
+
+    /** Recalculates and sets avatarState based on current HP */
+    public void refreshAvatarState() {
+        double pct = getHpPercent();
+        if (pct > 0.80)      avatarState = AvatarState.HEALTHY;
+        else if (pct > 0.30) avatarState = AvatarState.TIRED;
+        else                 avatarState = AvatarState.CRITICAL;
+    }
+
+    /** Returns XP progress as 0.0–1.0 for progress bar */
+    public double getXpPercent() {
+        return (double) currentXP / xpToNext;
+    }
+
+    // ── Getters & Setters ─────────────────────────────────────
+
+    public int getId()                          { return id; }
+    public void setId(int id)                  { this.id = id; }
+
+    public int getUserId()                      { return userId; }
+    public void setUserId(int userId)          { this.userId = userId; }
+
+    public int getLevel()                       { return level; }
+    public void setLevel(int level)            { this.level = level; }
+
+    public int getCurrentXP()                   { return currentXP; }
+    public void setCurrentXP(int xp)           { this.currentXP = xp; }
+
+    public int getXpToNext()                    { return xpToNext; }
+    public void setXpToNext(int xpToNext)      { this.xpToNext = xpToNext; }
+
+    public int getHp()                          { return hp; }
+    public void setHp(int hp)                  { this.hp = hp; }
+
+    public int getMaxHp()                       { return maxHp; }
+    public void setMaxHp(int maxHp)            { this.maxHp = maxHp; }
+
+    public int getGold()                        { return gold; }
+    public void setGold(int gold)              { this.gold = gold; }
+
+    public int getStrength()                    { return strength; }
+    public void setStrength(int s)             { this.strength = s; }
+
+    public int getIntelligence()                { return intelligence; }
+    public void setIntelligence(int i)         { this.intelligence = i; }
+
+    public int getSpirit()                      { return spirit; }
+    public void setSpirit(int s)               { this.spirit = s; }
+
+    public AvatarState getAvatarState()         { return avatarState; }
+    public void setAvatarState(AvatarState s)  { this.avatarState = s; }
+
+    @Override
+    public String toString() {
+        return "CharacterStats{level=" + level +
+                ", hp=" + hp + "/" + maxHp +
+                ", xp=" + currentXP + "/" + xpToNext +
+                ", gold=" + gold + "}";
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/model/InventoryItem.java">
+package com.taskknight.model;
+
+/**
+ * Represents a gear item in the player's inventory.
+ * Maps to the 'inventory' table in SQLite.
+ */
+public class InventoryItem {
+
+    public enum ItemType {
+        SWORD, CAPE, SHIELD, HELM, BOOTS, AMULET
+    }
+
+    private int id;
+    private int userId;
+    private String itemName;
+    private ItemType itemType;
+    private int levelRequired;
+    private boolean equipped;
+    private String imagePath;
+
+    // ── Constructors ──────────────────────────────────────────
+
+    public InventoryItem() {}
+
+    public InventoryItem(int userId, String itemName,
+                         ItemType itemType, int levelRequired) {
+        this.userId        = userId;
+        this.itemName      = itemName;
+        this.itemType      = itemType;
+        this.levelRequired = levelRequired;
+        this.equipped      = false;
+    }
+
+    // ── Getters & Setters ─────────────────────────────────────
+
+    public int getId()                          { return id; }
+    public void setId(int id)                  { this.id = id; }
+
+    public int getUserId()                      { return userId; }
+    public void setUserId(int userId)          { this.userId = userId; }
+
+    public String getItemName()                 { return itemName; }
+    public void setItemName(String n)          { this.itemName = n; }
+
+    public ItemType getItemType()               { return itemType; }
+    public void setItemType(ItemType t)        { this.itemType = t; }
+
+    public int getLevelRequired()               { return levelRequired; }
+    public void setLevelRequired(int l)        { this.levelRequired = l; }
+
+    public boolean isEquipped()                 { return equipped; }
+    public void setEquipped(boolean e)         { this.equipped = e; }
+
+    public String getImagePath()                { return imagePath; }
+    public void setImagePath(String p)         { this.imagePath = p; }
+
+    @Override
+    public String toString() {
+        return "InventoryItem{name='" + itemName +
+                "', type=" + itemType +
+                ", lvlReq=" + levelRequired + "}";
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/model/Quest.java">
+package com.taskknight.model;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Represents a quest (task) in the system.
+ * Maps to the 'quests' table in SQLite.
+ */
+public class Quest {
+
+    // ── Enums ─────────────────────────────────────────────────
+
+    public enum QuestType {
+        STANDARD,   // one-time quest
+        DAILY,      // resets every 24 hours
+        EPIC        // has subtasks + boss battle
+    }
+
+    public enum QuestCategory {
+        FITNESS,    // boosts Strength
+        STUDY,      // boosts Intelligence
+        SELF_CARE,  // boosts Spirit
+        OTHER       // general XP only
+    }
+
+    public enum QuestStatus {
+        ACTIVE,
+        COMPLETED,
+        FAILED
+    }
+
+    // ── Fields ────────────────────────────────────────────────
+
+    private int id;
+    private int userId;
+    private String title;
+    private String description;
+    private QuestType type;
+    private QuestCategory category;
+    private QuestStatus status;
+    private int xpReward;
+    private int goldReward;
+    private int difficulty;         // 1–5, multiplies XP reward
+    private LocalDateTime deadline;
+    private LocalDateTime completedAt;
+    private LocalDateTime lastResetAt;
+
+    // Subtasks — only populated for EPIC quests
+    private List<SubTask> subTasks = new ArrayList<>();
+
+    // ── Constructors ──────────────────────────────────────────
+
+    public Quest() {
+        this.status     = QuestStatus.ACTIVE;
+        this.xpReward   = 50;
+        this.goldReward = 10;
+        this.difficulty = 1;
+    }
+
+    public Quest(int userId, String title, QuestType type,
+                 QuestCategory category) {
+        this();
+        this.userId   = userId;
+        this.title    = title;
+        this.type     = type;
+        this.category = category;
+    }
+
+    // ── Derived helpers ───────────────────────────────────────
+
+    /** Actual XP earned = base reward × difficulty multiplier */
+    public int getEffectiveXP() {
+        return xpReward * difficulty;
+    }
+
+    /** Actual gold earned = base reward × difficulty multiplier */
+    public int getEffectiveGold() {
+        return goldReward * difficulty;
+    }
+
+    /** True if all subtasks are completed (for EPIC quests) */
+    public boolean allSubTasksDone() {
+        return subTasks.stream().allMatch(SubTask::isCompleted);
+    }
+
+    /** True if deadline has passed and quest is still ACTIVE */
+    public boolean isOverdue() {
+        return deadline != null &&
+                LocalDateTime.now().isAfter(deadline) &&
+                status == QuestStatus.ACTIVE;
+    }
+
+    // ── Getters & Setters ─────────────────────────────────────
+
+    public int getId()                           { return id; }
+    public void setId(int id)                   { this.id = id; }
+
+    public int getUserId()                       { return userId; }
+    public void setUserId(int userId)           { this.userId = userId; }
+
+    public String getTitle()                     { return title; }
+    public void setTitle(String title)          { this.title = title; }
+
+    public String getDescription()               { return description; }
+    public void setDescription(String d)        { this.description = d; }
+
+    public QuestType getType()                   { return type; }
+    public void setType(QuestType type)         { this.type = type; }
+
+    public QuestCategory getCategory()           { return category; }
+    public void setCategory(QuestCategory c)    { this.category = c; }
+
+    public QuestStatus getStatus()               { return status; }
+    public void setStatus(QuestStatus status)   { this.status = status; }
+
+    public int getXpReward()                     { return xpReward; }
+    public void setXpReward(int xp)             { this.xpReward = xp; }
+
+    public int getGoldReward()                   { return goldReward; }
+    public void setGoldReward(int g)            { this.goldReward = g; }
+
+    public int getDifficulty()                   { return difficulty; }
+    public void setDifficulty(int d)            { this.difficulty = d; }
+
+    public LocalDateTime getDeadline()           { return deadline; }
+    public void setDeadline(LocalDateTime d)    { this.deadline = d; }
+
+    public LocalDateTime getCompletedAt()        { return completedAt; }
+    public void setCompletedAt(LocalDateTime d) { this.completedAt = d; }
+
+    public LocalDateTime getLastResetAt()        { return lastResetAt; }
+    public void setLastResetAt(LocalDateTime d) { this.lastResetAt = d; }
+
+    public List<SubTask> getSubTasks()           { return subTasks; }
+    public void setSubTasks(List<SubTask> s)    { this.subTasks = s; }
+
+    @Override
+    public String toString() {
+        return "Quest{id=" + id + ", title='" + title +
+                "', type=" + type + ", status=" + status + "}";
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/model/Reward.java">
+package com.taskknight.model;
+
+import java.time.LocalDateTime;
+
+/**
+ * Represents a Tavern reward the user can redeem with gold.
+ * Maps to the 'rewards' table in SQLite.
+ */
+public class Reward {
+
+    private int id;
+    private int userId;
+    private String title;
+    private String description;
+    private int goldCost;
+    private boolean redeemed;
+    private LocalDateTime redeemedAt;
+
+    // ── Constructors ──────────────────────────────────────────
+
+    public Reward() {
+        this.goldCost = 50;
+        this.redeemed = false;
+    }
+
+    public Reward(int userId, String title,
+                  String description, int goldCost) {
+        this();
+        this.userId      = userId;
+        this.title       = title;
+        this.description = description;
+        this.goldCost    = goldCost;
+    }
+
+    // ── Getters & Setters ─────────────────────────────────────
+
+    public int getId()                           { return id; }
+    public void setId(int id)                   { this.id = id; }
+
+    public int getUserId()                       { return userId; }
+    public void setUserId(int userId)           { this.userId = userId; }
+
+    public String getTitle()                     { return title; }
+    public void setTitle(String title)          { this.title = title; }
+
+    public String getDescription()               { return description; }
+    public void setDescription(String d)        { this.description = d; }
+
+    public int getGoldCost()                     { return goldCost; }
+    public void setGoldCost(int g)              { this.goldCost = g; }
+
+    public boolean isRedeemed()                  { return redeemed; }
+    public void setRedeemed(boolean r)          { this.redeemed = r; }
+
+    public LocalDateTime getRedeemedAt()         { return redeemedAt; }
+    public void setRedeemedAt(LocalDateTime t)  { this.redeemedAt = t; }
+
+    @Override
+    public String toString() {
+        return "Reward{title='" + title +
+                "', cost=" + goldCost +
+                ", redeemed=" + redeemed + "}";
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/model/SubTask.java">
+package com.taskknight.model;
+
+/**
+ * Represents a subtask belonging to an EPIC quest.
+ * Maps to the 'subtasks' table in SQLite.
+ */
+public class SubTask {
+
+    private int id;
+    private int questId;
+    private String title;
+    private boolean completed;
+    private int orderIndex;
+
+    // ── Constructors ──────────────────────────────────────────
+
+    public SubTask() {}
+
+    public SubTask(int questId, String title, int orderIndex) {
+        this.questId    = questId;
+        this.title      = title;
+        this.orderIndex = orderIndex;
+        this.completed  = false;
+    }
+
+    // ── Getters & Setters ─────────────────────────────────────
+
+    public int getId()                        { return id; }
+    public void setId(int id)                { this.id = id; }
+
+    public int getQuestId()                   { return questId; }
+    public void setQuestId(int questId)      { this.questId = questId; }
+
+    public String getTitle()                  { return title; }
+    public void setTitle(String title)       { this.title = title; }
+
+    public boolean isCompleted()              { return completed; }
+    public void setCompleted(boolean c)      { this.completed = c; }
+
+    public int getOrderIndex()                { return orderIndex; }
+    public void setOrderIndex(int i)         { this.orderIndex = i; }
+
+    @Override
+    public String toString() {
+        return "SubTask{id=" + id + ", title='" + title +
+                "', done=" + completed + "}";
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/model/User.java">
+package com.taskknight.model;
+
+import java.time.LocalDateTime;
+
+/**
+ * Represents a registered user account.
+ * Maps directly to the 'users' table in SQLite.
+ */
+public class User {
+
+    private int id;
+    private String username;
+    private String passwordHash;
+    private String salt;
+    private LocalDateTime createdAt;
+
+    // ── Constructors ──────────────────────────────────────────
+
+    public User() {}
+
+    public User(String username, String passwordHash, String salt) {
+        this.username     = username;
+        this.passwordHash = passwordHash;
+        this.salt         = salt;
+    }
+
+    // ── Getters & Setters ─────────────────────────────────────
+
+    public int getId()                       { return id; }
+    public void setId(int id)               { this.id = id; }
+
+    public String getUsername()              { return username; }
+    public void setUsername(String u)       { this.username = u; }
+
+    public String getPasswordHash()          { return passwordHash; }
+    public void setPasswordHash(String h)   { this.passwordHash = h; }
+
+    public String getSalt()                  { return salt; }
+    public void setSalt(String s)           { this.salt = s; }
+
+    public LocalDateTime getCreatedAt()      { return createdAt; }
+    public void setCreatedAt(LocalDateTime t){ this.createdAt = t; }
+
+    @Override
+    public String toString() {
+        return "User{id=" + id + ", username='" + username + "'}";
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/service/AuthService.java">
+package com.taskknight.service;
+
+import com.taskknight.dao.CharacterDAO;
+import com.taskknight.dao.UserDAO;
+import com.taskknight.model.CharacterStats;
+import com.taskknight.model.User;
+import com.taskknight.util.SessionManager;
+import org.mindrot.jbcrypt.BCrypt;
+
+/**
+ * AuthService — handles registration and login logic.
+ *
+ * Registration flow:
+ *   1. Validate input
+ *   2. Check username not taken
+ *   3. Hash password with BCrypt
+ *   4. Save User to DB
+ *   5. Create fresh CharacterStats for that user
+ *   6. Start session
+ *
+ * Login flow:
+ *   1. Find user by username
+ *   2. Verify password hash
+ *   3. Load character stats
+ *   4. Start session
+ */
+public class AuthService {
+
+    private final UserDAO userDAO;
+    private final CharacterDAO characterDAO;
+
+    public AuthService() {
+        this.userDAO      = new UserDAO();
+        this.characterDAO = new CharacterDAO();
+    }
+
+    // ── Result wrapper returned to the Controller ─────────────
+    public record AuthResult(boolean success, String message) {}
+
+    // ─────────────────────────────────────────────────────────
+    //  REGISTER
+    // ─────────────────────────────────────────────────────────
+
+    public AuthResult register(String username, String password,
+                               String confirmPassword) {
+        // 1. Basic validation
+        if (username == null || username.trim().isEmpty())
+            return new AuthResult(false, "Username cannot be empty.");
+
+        if (username.trim().length() < 3)
+            return new AuthResult(false,
+                    "Username must be at least 3 characters.");
+
+        if (username.trim().length() > 20)
+            return new AuthResult(false,
+                    "Username must be 20 characters or less.");
+
+        if (password == null || password.length() < 6)
+            return new AuthResult(false,
+                    "Password must be at least 6 characters.");
+
+        if (!password.equals(confirmPassword))
+            return new AuthResult(false, "Passwords do not match.");
+
+        // 2. Check username availability
+        if (userDAO.usernameExists(username.trim()))
+            return new AuthResult(false,
+                    "Username already taken. Choose another.");
+
+        // 3. Hash password with BCrypt (salt is built into hash)
+        String hash = BCrypt.hashpw(password, BCrypt.gensalt(12));
+
+        // 4. Create and save User
+        User user = new User(username.trim(), hash, "bcrypt");
+        int userId = userDAO.insert(user);
+
+        if (userId == -1)
+            return new AuthResult(false,
+                    "Registration failed. Please try again.");
+
+        // 5. Create fresh CharacterStats for this user
+        CharacterStats stats = new CharacterStats();
+        stats.setUserId(userId);
+        characterDAO.insert(stats);
+
+        // 6. Start session immediately after registration
+        SessionManager.getInstance().login(user, stats);
+
+        System.out.println("[Auth] Registered + logged in: "
+                + username);
+        return new AuthResult(true, "Welcome to TaskKnight, "
+                + username + "!");
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  LOGIN
+    // ─────────────────────────────────────────────────────────
+
+    public AuthResult login(String username, String password) {
+        // 1. Validate input
+        if (username == null || username.trim().isEmpty())
+            return new AuthResult(false, "Please enter your username.");
+
+        if (password == null || password.isEmpty())
+            return new AuthResult(false, "Please enter your password.");
+
+        // 2. Find user
+        User user = userDAO.findByUsername(username.trim());
+        if (user == null)
+            return new AuthResult(false,
+                    "Invalid username or password.");
+
+        // 3. Verify password
+        if (!BCrypt.checkpw(password, user.getPasswordHash()))
+            return new AuthResult(false,
+                    "Invalid username or password.");
+
+        // 4. Load character stats
+        CharacterStats stats =
+                characterDAO.findByUserId(user.getId());
+
+        if (stats == null) {
+            // Safety net — create stats if missing
+            stats = new CharacterStats();
+            stats.setUserId(user.getId());
+            characterDAO.insert(stats);
+        }
+
+        // 5. Start session
+        SessionManager.getInstance().login(user, stats);
+
+        System.out.println("[Auth] Login success: " + username);
+        return new AuthResult(true, "Welcome back, "
+                + user.getUsername() + "!");
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/service/PenaltyService.java">
+package com.taskknight.service;
+
+import com.taskknight.dao.ActivityLogDAO;
+import com.taskknight.dao.CharacterDAO;
+import com.taskknight.dao.QuestDAO;
+import com.taskknight.model.CharacterStats;
+import com.taskknight.model.Quest;
+import com.taskknight.util.SessionManager;
+
+import java.util.List;
+
+/**
+ * PenaltyService — checks for overdue quests and
+ * applies HP penalties to the character.
+ *
+ * Called on app startup and can be triggered manually.
+ *
+ * Penalty rules:
+ *   - Each overdue quest reduces HP by 10 * difficulty
+ *   - If HP reaches 0: lose 20% of gold, HP resets to 20
+ *   - Quest is marked FAILED after penalty applied
+ */
+public class PenaltyService {
+
+    private final QuestDAO       questDAO;
+    private final CharacterDAO   characterDAO;
+    private final ActivityLogDAO activityLog;
+
+    public PenaltyService() {
+        this.questDAO    = new QuestDAO();
+        this.characterDAO = new CharacterDAO();
+        this.activityLog  = new ActivityLogDAO();
+    }
+
+    public record PenaltyResult(
+            int questsFailed,
+            int totalHpLost,
+            boolean characterDied,
+            int goldLost
+    ) {}
+
+    // ─────────────────────────────────────────────────────────
+    //  CHECK AND APPLY PENALTIES
+    // ─────────────────────────────────────────────────────────
+
+    /**
+     * Scans all active quests for the current user.
+     * Any quest past its deadline gets failed and
+     * the character takes HP damage.
+     */
+    public PenaltyResult checkAndApplyPenalties() {
+        CharacterStats stats = SessionManager
+                .getInstance().getCurrentCharacter();
+        if (stats == null)
+            return new PenaltyResult(0, 0, false, 0);
+
+        List<Quest> activeQuests =
+                questDAO.findActiveByUserId(stats.getUserId());
+
+        int questsFailed = 0;
+        int totalHpLost  = 0;
+
+        for (Quest quest : activeQuests) {
+            if (quest.isOverdue()) {
+                int hpLoss = 10 * quest.getDifficulty();
+                stats.setHp(
+                        Math.max(0, stats.getHp() - hpLoss));
+                totalHpLost += hpLoss;
+                questsFailed++;
+
+                questDAO.markFailed(quest.getId());
+                activityLog.log(
+                        stats.getUserId(),
+                        "PENALTY",
+                        "Failed: " + quest.getTitle()
+                                + " | HP lost: " + hpLoss);
+
+                System.out.println("[Penalty] Quest failed: "
+                        + quest.getTitle()
+                        + " | -" + hpLoss + " HP");
+            }
+        }
+
+        // Check if character died (HP = 0)
+        boolean died = false;
+        int goldLost = 0;
+
+        if (stats.getHp() <= 0 && questsFailed > 0) {
+            died = true;
+            // Lose 20% of gold
+            goldLost = (int)(stats.getGold() * 0.20);
+            stats.setGold(stats.getGold() - goldLost);
+            // Revive with 20 HP
+            stats.setHp(20);
+
+            activityLog.log(
+                    stats.getUserId(),
+                    "CHARACTER_DEATH",
+                    "Lost " + goldLost + " gold");
+
+            System.out.println("[Penalty] Character died!"
+                    + " Lost " + goldLost + " gold."
+                    + " Revived at 20 HP.");
+        }
+
+        // Refresh avatar state and save
+        if (questsFailed > 0) {
+            stats.refreshAvatarState();
+            characterDAO.update(stats);
+        }
+
+        return new PenaltyResult(
+                questsFailed, totalHpLost, died, goldLost);
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/service/QuestService.java">
+package com.taskknight.service;
+
+import com.taskknight.dao.ActivityLogDAO;
+import com.taskknight.dao.CharacterDAO;
+import com.taskknight.dao.QuestDAO;
+import com.taskknight.model.CharacterStats;
+import com.taskknight.model.Quest;
+import com.taskknight.model.Quest.QuestCategory;
+import com.taskknight.util.SessionManager;
+
+import java.util.List;
+
+/**
+ * QuestService — all business logic for quests.
+ */
+public class QuestService {
+
+    private final QuestDAO       questDAO;
+    private final CharacterDAO   characterDAO;
+    private final ActivityLogDAO activityLog;
+
+    public QuestService() {
+        this.questDAO    = new QuestDAO();
+        this.characterDAO = new CharacterDAO();
+        this.activityLog  = new ActivityLogDAO();
+    }
+
+    // ── Extended result that carries level-up info ────────────
+    public record QuestResult(
+            boolean success,
+            String message,
+            boolean leveledUp,
+            int newLevel,
+            int xpGained,
+            int goldGained
+    ) {
+        // Convenience constructor for failures
+        public QuestResult(boolean success, String message) {
+            this(success, message, false, 0, 0, 0);
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  CREATE QUEST
+    // ─────────────────────────────────────────────────────────
+
+    public QuestResult createQuest(Quest quest) {
+        if (quest.getTitle() == null
+                || quest.getTitle().isBlank())
+            return new QuestResult(false,
+                    "Quest title cannot be empty.");
+
+        if (quest.getDifficulty() < 1
+                || quest.getDifficulty() > 5)
+            quest.setDifficulty(1);
+
+        quest.setXpReward(50 * quest.getDifficulty());
+        quest.setGoldReward(10 * quest.getDifficulty());
+
+        int id = questDAO.insert(quest);
+        if (id == -1)
+            return new QuestResult(false,
+                    "Failed to save quest.");
+
+        int userId = SessionManager.getInstance()
+                .getCurrentUser().getId();
+        activityLog.log(userId, "QUEST_CREATED",
+                "Created: " + quest.getTitle());
+
+        System.out.println("[Quest] Created: "
+                + quest.getTitle());
+        return new QuestResult(true,
+                "Quest created: " + quest.getTitle());
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  COMPLETE QUEST
+    // ─────────────────────────────────────────────────────────
+
+    public QuestResult completeQuest(int questId) {
+        CharacterStats stats =
+                SessionManager.getInstance().getCurrentCharacter();
+        if (stats == null)
+            return new QuestResult(false, "No active session.");
+
+        List<Quest> active =
+                questDAO.findActiveByUserId(stats.getUserId());
+        Quest quest = active.stream()
+                .filter(q -> q.getId() == questId)
+                .findFirst().orElse(null);
+
+        if (quest == null)
+            return new QuestResult(false, "Quest not found.");
+
+        questDAO.markCompleted(questId);
+
+        int xpGained   = quest.getEffectiveXP();
+        int goldGained = quest.getEffectiveGold();
+        int prevLevel  = stats.getLevel();
+
+        stats.setCurrentXP(stats.getCurrentXP() + xpGained);
+        stats.setGold(stats.getGold() + goldGained);
+
+        applyStatBonus(stats, quest.getCategory(),
+                quest.getDifficulty());
+
+        // Level up loop
+        boolean leveledUp = false;
+        while (stats.getCurrentXP() >= stats.getXpToNext()) {
+            stats.setCurrentXP(
+                    stats.getCurrentXP() - stats.getXpToNext());
+            stats.setLevel(stats.getLevel() + 1);
+            stats.setXpToNext(
+                    (int)(stats.getXpToNext() * 1.2));
+            stats.setHp(stats.getMaxHp());
+            leveledUp = true;
+
+            activityLog.log(stats.getUserId(), "LEVEL_UP",
+                    "Reached level " + stats.getLevel());
+            System.out.println("[Quest] LEVEL UP -> "
+                    + stats.getLevel());
+        }
+
+        stats.refreshAvatarState();
+        characterDAO.update(stats);
+
+        // Log the quest completion
+        activityLog.log(stats.getUserId(), "QUEST_COMPLETE",
+                quest.getTitle() + " | XP: " + xpGained
+                        + " | Gold: " + goldGained);
+
+        String msg = "+" + xpGained + " XP  +"
+                + goldGained + " Gold";
+        if (leveledUp) msg += "  LEVEL UP! -> "
+                + stats.getLevel();
+
+        return new QuestResult(true, msg, leveledUp,
+                stats.getLevel(), xpGained, goldGained);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  DELETE QUEST
+    // ─────────────────────────────────────────────────────────
+
+    public QuestResult deleteQuest(int questId) {
+        boolean ok = questDAO.delete(questId);
+        return ok
+                ? new QuestResult(true, "Quest removed.")
+                : new QuestResult(false, "Could not remove quest.");
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  GET QUESTS
+    // ─────────────────────────────────────────────────────────
+
+    public List<Quest> getActiveQuests(int userId) {
+        return questDAO.findActiveByUserId(userId);
+    }
+
+    public List<Quest> getAllQuests(int userId) {
+        return questDAO.findAllByUserId(userId);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  DAILY RESET
+    // ─────────────────────────────────────────────────────────
+
+    public void processDailyResets(int userId) {
+        var dailies = questDAO.findDailyByUserId(userId);
+        var now = java.time.LocalDateTime.now();
+        for (Quest q : dailies) {
+            if (q.getStatus() == Quest.QuestStatus.COMPLETED
+                    && q.getCompletedAt() != null
+                    && q.getCompletedAt().plusHours(24)
+                    .isBefore(now)) {
+                questDAO.resetDaily(q.getId());
+                System.out.println("[Quest] Daily reset: "
+                        + q.getTitle());
+            }
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  PRIVATE HELPERS
+    // ─────────────────────────────────────────────────────────
+
+    private void applyStatBonus(CharacterStats stats,
+                                QuestCategory category,
+                                int difficulty) {
+        int bonus = difficulty;
+        switch (category) {
+            case FITNESS   ->
+                    stats.setStrength(
+                            stats.getStrength() + bonus);
+            case STUDY     ->
+                    stats.setIntelligence(
+                            stats.getIntelligence() + bonus);
+            case SELF_CARE ->
+                    stats.setSpirit(
+                            stats.getSpirit() + bonus);
+            case OTHER     -> {}
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/service/TavernService.java">
+package com.taskknight.service;
+
+import com.taskknight.dao.ActivityLogDAO;
+import com.taskknight.dao.CharacterDAO;
+import com.taskknight.dao.RewardDAO;
+import com.taskknight.model.CharacterStats;
+import com.taskknight.model.Reward;
+import com.taskknight.util.SessionManager;
+
+import java.util.List;
+
+/**
+ * TavernService — manages the gold economy and
+ * reward redemption system.
+ *
+ * Players spend gold earned from quests to redeem
+ * real-life rewards they define themselves.
+ */
+public class TavernService {
+
+    private final RewardDAO      rewardDAO;
+    private final CharacterDAO   characterDAO;
+    private final ActivityLogDAO activityLog;
+
+    public TavernService() {
+        this.rewardDAO    = new RewardDAO();
+        this.characterDAO  = new CharacterDAO();
+        this.activityLog   = new ActivityLogDAO();
+    }
+
+    public record TavernResult(
+            boolean success, String message) {}
+
+    // ─────────────────────────────────────────────────────────
+    //  ADD REWARD
+    // ─────────────────────────────────────────────────────────
+
+    public TavernResult addReward(String title,
+                                  String description,
+                                  int goldCost) {
+        if (title == null || title.isBlank())
+            return new TavernResult(false,
+                    "Reward title cannot be empty.");
+
+        if (goldCost < 1)
+            return new TavernResult(false,
+                    "Gold cost must be at least 1.");
+
+        int userId = SessionManager.getInstance()
+                .getCurrentUser().getId();
+
+        Reward reward = new Reward(
+                userId, title, description, goldCost);
+        int id = rewardDAO.insert(reward);
+
+        return id != -1
+                ? new TavernResult(true,
+                "Reward added: " + title)
+                : new TavernResult(false,
+                "Failed to save reward.");
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  REDEEM REWARD
+    // ─────────────────────────────────────────────────────────
+
+    public TavernResult redeemReward(int rewardId,
+                                     int goldCost) {
+        CharacterStats stats = SessionManager
+                .getInstance().getCurrentCharacter();
+        if (stats == null)
+            return new TavernResult(false,
+                    "No active session.");
+
+        if (stats.getGold() < goldCost)
+            return new TavernResult(false,
+                    "Not enough gold! You need "
+                            + goldCost + " gold.");
+
+        // Deduct gold
+        stats.setGold(stats.getGold() - goldCost);
+        characterDAO.update(stats);
+
+        // Mark reward redeemed
+        rewardDAO.redeem(rewardId);
+
+        activityLog.log(stats.getUserId(), "REDEEM",
+                "Spent " + goldCost + " gold");
+
+        System.out.println("[Tavern] Redeemed reward."
+                + " Gold remaining: " + stats.getGold());
+
+        return new TavernResult(true,
+                "Reward redeemed! -" + goldCost + " gold.");
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  GET REWARDS
+    // ─────────────────────────────────────────────────────────
+
+    public List<Reward> getAllRewards(int userId) {
+        return rewardDAO.findByUserId(userId);
+    }
+
+    public List<Reward> getAvailableRewards(int userId) {
+        return rewardDAO.findAvailableByUserId(userId);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  DELETE REWARD
+    // ─────────────────────────────────────────────────────────
+
+    public TavernResult deleteReward(int rewardId) {
+        boolean ok = rewardDAO.delete(rewardId);
+        return ok
+                ? new TavernResult(true, "Reward removed.")
+                : new TavernResult(false,
+                "Could not remove reward.");
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/timer/TimerService.java">
+package com.taskknight.timer;
+
+import javafx.application.Platform;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+
+/**
+ * TimerService — Pomodoro timer running on a background thread.
+ *
+ * Cycle:
+ *   25 min FOCUS → 5 min BREAK → repeat
+ *
+ * Uses JavaFX properties so the UI can bind directly.
+ * All UI updates go through Platform.runLater() to stay
+ * on the JavaFX Application Thread.
+ */
+public class TimerService {
+
+    public enum TimerState {
+        IDLE, FOCUS, BREAK, PAUSED
+    }
+
+    // ── Constants ─────────────────────────────────────────────
+    public static final int FOCUS_SECONDS = 25 * 60;
+    public static final int BREAK_SECONDS = 5  * 60;
+
+    // ── Observable properties (bound to UI labels) ────────────
+    private final StringProperty  timeDisplay  =
+            new SimpleStringProperty("25:00");
+    private final StringProperty  stateDisplay =
+            new SimpleStringProperty("Ready");
+    private final IntegerProperty secondsLeft  =
+            new SimpleIntegerProperty(FOCUS_SECONDS);
+    private final IntegerProperty pomodoroCount =
+            new SimpleIntegerProperty(0);
+
+    private TimerState state     = TimerState.IDLE;
+    private Thread     timerThread;
+    private volatile boolean running = false;
+
+    // ── Callbacks ─────────────────────────────────────────────
+    private Runnable onFocusComplete;
+    private Runnable onBreakComplete;
+
+    // ─────────────────────────────────────────────────────────
+    //  PUBLIC API
+    // ─────────────────────────────────────────────────────────
+
+    public void start() {
+        if (state == TimerState.IDLE
+                || state == TimerState.PAUSED) {
+            state = TimerState.FOCUS;
+            running = true;
+            startThread();
+        }
+    }
+
+    public void pause() {
+        if (state == TimerState.FOCUS
+                || state == TimerState.BREAK) {
+            state = TimerState.PAUSED;
+            running = false;
+            updateStateDisplay("Paused");
+        }
+    }
+
+    public void resume() {
+        if (state == TimerState.PAUSED) {
+            state = TimerState.FOCUS;
+            running = true;
+            startThread();
+        }
+    }
+
+    public void reset() {
+        running = false;
+        state = TimerState.IDLE;
+        Platform.runLater(() -> {
+            secondsLeft.set(FOCUS_SECONDS);
+            timeDisplay.set("25:00");
+            stateDisplay.set("Ready");
+        });
+    }
+
+    public void skipToBreak() {
+        running = false;
+        state = TimerState.BREAK;
+        Platform.runLater(() ->
+                secondsLeft.set(BREAK_SECONDS));
+        running = true;
+        startThread();
+        updateStateDisplay("Break");
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  BACKGROUND THREAD
+    // ─────────────────────────────────────────────────────────
+
+    private void startThread() {
+        // Stop old thread if running
+        if (timerThread != null
+                && timerThread.isAlive()) {
+            timerThread.interrupt();
+        }
+
+        timerThread = new Thread(() -> {
+            while (running
+                    && secondsLeft.get() > 0) {
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    return;
+                }
+
+                if (!running) return;
+
+                int newVal = secondsLeft.get() - 1;
+
+                // Update UI on JavaFX thread
+                Platform.runLater(() -> {
+                    secondsLeft.set(newVal);
+                    timeDisplay.set(formatTime(newVal));
+                });
+            }
+
+            // Timer finished
+            if (running) {
+                Platform.runLater(this::onTimerComplete);
+            }
+        });
+
+        // Daemon = thread dies when app closes
+        timerThread.setDaemon(true);
+        timerThread.setName("TaskKnight-Timer");
+        timerThread.start();
+    }
+
+    private void onTimerComplete() {
+        if (state == TimerState.FOCUS) {
+            pomodoroCount.set(pomodoroCount.get() + 1);
+            System.out.println("[Timer] Pomodoro #"
+                    + pomodoroCount.get() + " complete!");
+
+            state = TimerState.BREAK;
+            secondsLeft.set(BREAK_SECONDS);
+            timeDisplay.set("05:00");
+            stateDisplay.set("Break Time!");
+
+            if (onFocusComplete != null)
+                onFocusComplete.run();
+
+            running = true;
+            startThread();
+
+        } else if (state == TimerState.BREAK) {
+            state = TimerState.IDLE;
+            secondsLeft.set(FOCUS_SECONDS);
+            timeDisplay.set("25:00");
+            stateDisplay.set("Ready");
+
+            if (onBreakComplete != null)
+                onBreakComplete.run();
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  HELPERS
+    // ─────────────────────────────────────────────────────────
+
+    private String formatTime(int totalSeconds) {
+        int mins = totalSeconds / 60;
+        int secs = totalSeconds % 60;
+        return String.format("%02d:%02d", mins, secs);
+    }
+
+    private void updateStateDisplay(String text) {
+        Platform.runLater(() -> stateDisplay.set(text));
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  GETTERS — Observable Properties
+    // ─────────────────────────────────────────────────────────
+
+    public StringProperty  timeDisplayProperty()  {
+        return timeDisplay; }
+    public StringProperty  stateDisplayProperty() {
+        return stateDisplay; }
+    public IntegerProperty secondsLeftProperty()  {
+        return secondsLeft; }
+    public IntegerProperty pomodoroCountProperty(){
+        return pomodoroCount; }
+    public TimerState      getState()             {
+        return state; }
+
+    // ── Callbacks ─────────────────────────────────────────────
+    public void setOnFocusComplete(Runnable r) {
+        this.onFocusComplete = r; }
+    public void setOnBreakComplete(Runnable r) {
+        this.onBreakComplete = r; }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/util/SessionManager.java">
+package com.taskknight.util;
+
+import com.taskknight.model.CharacterStats;
+import com.taskknight.model.User;
+
+/**
+ * SessionManager — Singleton
+ *
+ * Holds the currently logged-in user and their character
+ * in memory for the duration of the app session.
+ *
+ * Any controller can call:
+ *   SessionManager.getInstance().getCurrentUser()
+ *   SessionManager.getInstance().getCurrentCharacter()
+ */
+public class SessionManager {
+
+    private static SessionManager instance;
+
+    private User currentUser;
+    private CharacterStats currentCharacter;
+
+    private SessionManager() {}
+
+    public static SessionManager getInstance() {
+        if (instance == null) {
+            instance = new SessionManager();
+        }
+        return instance;
+    }
+
+    // ── Login / Logout ────────────────────────────────────────
+
+    public void login(User user, CharacterStats character) {
+        this.currentUser      = user;
+        this.currentCharacter = character;
+        System.out.println("[Session] Logged in: "
+                + user.getUsername());
+    }
+
+    public void logout() {
+        System.out.println("[Session] Logged out: "
+                + (currentUser != null ? currentUser.getUsername() : "?"));
+        this.currentUser      = null;
+        this.currentCharacter = null;
+    }
+
+    public boolean isLoggedIn() {
+        return currentUser != null;
+    }
+
+    // ── Getters / Setters ─────────────────────────────────────
+
+    public User getCurrentUser() {
+        return currentUser;
+    }
+
+    public CharacterStats getCurrentCharacter() {
+        return currentCharacter;
+    }
+
+    public void setCurrentCharacter(CharacterStats c) {
+        this.currentCharacter = c;
+    }
+}
+</file>
+
+<file path="src/main/resources/css/dark-theme.css">
+/* ============================================================
+   TaskKnight Dark Theme
+   ============================================================ */
+
+.root {
+    -fx-background-color: #0D1B2A;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 14px;
+}
+
+.label {
+    -fx-text-fill: #E8EAF0;
+}
+
+.label-muted {
+    -fx-text-fill: #8A9BB0;
+    -fx-font-size: 12px;
+}
+
+.label-title {
+    -fx-text-fill: #E8EAF0;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.label-subtitle {
+    -fx-text-fill: #8A9BB0;
+    -fx-font-size: 14px;
+}
+
+.label-gold {
+    -fx-text-fill: #C0A060;
+    -fx-font-weight: bold;
+}
+
+.label-error {
+    -fx-text-fill: #E05555;
+    -fx-font-size: 13px;
+}
+
+.label-success {
+    -fx-text-fill: #4CAF82;
+    -fx-font-size: 13px;
+}
+
+.text-field, .password-field {
+    -fx-background-color: #1A2E45;
+    -fx-border-color: #2A4A6B;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-border-width: 1.5px;
+    -fx-text-fill: #E8EAF0;
+    -fx-prompt-text-fill: #4A6A8A;
+    -fx-padding: 10px 14px;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #C0A060;
+    -fx-background-color: #1F3550;
+}
+
+.btn-primary {
+    -fx-background-color: #C0A060;
+    -fx-text-fill: #0D1B2A;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 12px 24px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #D4B470;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #A08840;
+}
+
+.btn-secondary {
+    -fx-background-color: transparent;
+    -fx-text-fill: #C0A060;
+    -fx-font-size: 13px;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+    -fx-underline: true;
+}
+
+.btn-secondary:hover {
+    -fx-text-fill: #D4B470;
+}
+
+.card {
+    -fx-background-color: #1A2E45;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-color: #2A4A6B;
+    -fx-border-width: 1px;
+    -fx-padding: 24px;
+}
+
+.progress-bar {
+    -fx-background-color: #2A4A6B;
+    -fx-background-radius: 4px;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #C0A060;
+    -fx-background-radius: 4px;
+    -fx-background-insets: 0;
+}
+
+.progress-bar-hp .bar {
+    -fx-background-color: #4CAF82;
+}
+
+.progress-bar-hp-low .bar {
+    -fx-background-color: #E05555;
+}
+
+.separator .line {
+    -fx-border-color: #2A4A6B;
+    -fx-border-width: 1px;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.list-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #E8EAF0;
+    -fx-padding: 8px;
+}
+
+.list-cell:hover {
+    -fx-background-color: #1F3550;
+    -fx-background-radius: 6px;
+}
+
+.list-cell:selected {
+    -fx-background-color: #2A4A6B;
+    -fx-background-radius: 6px;
+}
+
+.sidebar {
+    -fx-background-color: #111E2E;
+    -fx-border-color: #2A4A6B;
+    -fx-border-width: 0 1.5px 0 0;
+    -fx-padding: 24px 0;
+    -fx-min-width: 220px;
+    -fx-max-width: 220px;
+}
+
+.sidebar-title {
+    -fx-text-fill: #C0A060;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 24px 16px 24px;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #8A9BB0;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 12px 24px;
+    -fx-cursor: hand;
+    -fx-min-width: 220px;
+    -fx-max-width: 220px;
+    -fx-border-color: transparent;
+    -fx-background-radius: 0;
+}
+
+.nav-button:hover {
+    -fx-background-color: #1A2E45;
+    -fx-text-fill: #E8EAF0;
+}
+
+.nav-button-active {
+    -fx-background-color: #1A2E45;
+    -fx-text-fill: #C0A060;
+    -fx-font-weight: bold;
+}
+
+.avatar-panel {
+    -fx-background-color: #1A2E45;
+    -fx-background-radius: 12px;
+    -fx-border-color: #2A4A6B;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 20px;
+    -fx-alignment: CENTER;
+}
+
+.avatar-circle {
+    -fx-background-color: #0D1B2A;
+    -fx-background-radius: 60px;
+    -fx-border-color: #C0A060;
+    -fx-border-radius: 60px;
+    -fx-border-width: 2.5px;
+    -fx-min-width: 120px;
+    -fx-min-height: 120px;
+    -fx-max-width: 120px;
+    -fx-max-height: 120px;
+    -fx-alignment: CENTER;
+}
+
+.avatar-emoji {
+    -fx-font-size: 56px;
+}
+
+.level-badge {
+    -fx-background-color: #C0A060;
+    -fx-background-radius: 20px;
+    -fx-text-fill: #0D1B2A;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 3px 10px;
+}
+
+.stat-label {
+    -fx-text-fill: #8A9BB0;
+    -fx-font-size: 12px;
+    -fx-min-width: 28px;
+}
+
+.stat-value {
+    -fx-text-fill: #E8EAF0;
+    -fx-font-size: 12px;
+    -fx-min-width: 60px;
+    -fx-alignment: CENTER-RIGHT;
+}
+
+.xp-bar .bar {
+    -fx-background-color: #7B68EE;
+    -fx-background-radius: 4px;
+    -fx-background-insets: 0;
+}
+
+.stat-tile {
+    -fx-background-color: #0D1B2A;
+    -fx-background-radius: 8px;
+    -fx-border-color: #2A4A6B;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 8px;
+    -fx-alignment: CENTER;
+    -fx-min-width: 70px;
+}
+
+.stat-tile-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C0A060;
+}
+
+.stat-tile-name {
+    -fx-font-size: 11px;
+    -fx-text-fill: #8A9BB0;
+}
+
+.quest-card {
+    -fx-background-color: #1A2E45;
+    -fx-background-radius: 10px;
+    -fx-border-color: #2A4A6B;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 14px 16px;
+    -fx-cursor: hand;
+}
+
+.quest-card:hover {
+    -fx-border-color: #C0A060;
+    -fx-background-color: #1F3550;
+}
+
+.quest-title {
+    -fx-text-fill: #E8EAF0;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.quest-meta {
+    -fx-text-fill: #8A9BB0;
+    -fx-font-size: 12px;
+}
+
+.quest-xp {
+    -fx-text-fill: #7B68EE;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.quest-gold {
+    -fx-text-fill: #C0A060;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.badge-daily {
+    -fx-background-color: #1A4A3A;
+    -fx-background-radius: 4px;
+    -fx-text-fill: #4CAF82;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 8px;
+}
+
+.badge-epic {
+    -fx-background-color: #3A1A4A;
+    -fx-background-radius: 4px;
+    -fx-text-fill: #C084FC;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 8px;
+}
+
+.badge-standard {
+    -fx-background-color: #1A2E45;
+    -fx-background-radius: 4px;
+    -fx-text-fill: #8A9BB0;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 8px;
+}
+
+.section-header {
+    -fx-text-fill: #E8EAF0;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.section-subheader {
+    -fx-text-fill: #8A9BB0;
+    -fx-font-size: 13px;
+}
+
+.gold-display {
+    -fx-background-color: #2A1F0A;
+    -fx-background-radius: 8px;
+    -fx-border-color: #C0A060;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 6px 14px;
+}
+
+.top-bar {
+    -fx-background-color: #111E2E;
+    -fx-border-color: #2A4A6B;
+    -fx-border-width: 0 0 1.5px 0;
+    -fx-padding: 12px 24px;
+    -fx-min-height: 56px;
+    -fx-max-height: 56px;
+}
+</file>
+
+<file path="src/main/resources/fxml/AddQuest.fxml">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.taskknight.controller.AddQuestController"
+           stylesheets="@../css/dark-theme.css"
+           prefWidth="1100" prefHeight="720"
+           style="-fx-background-color:#0D1B2A;">
+
+    <VBox alignment="CENTER">
+        <VBox spacing="20" maxWidth="520" minWidth="460"
+              style="-fx-background-color:#1A2E45;
+                     -fx-background-radius:16px;
+                     -fx-border-color:#2A4A6B;
+                     -fx-border-radius:16px;
+                     -fx-border-width:1.5px;
+                     -fx-padding:40px;">
+
+            <Label text="Create New Quest"
+                   styleClass="label-title"
+                   style="-fx-font-size:24px;"/>
+
+            <Separator/>
+
+            <!-- Title -->
+            <VBox spacing="6">
+                <Label text="Quest Title *" styleClass="label"/>
+                <TextField fx:id="titleField"
+                           promptText="What is your quest?"
+                           maxWidth="440"/>
+            </VBox>
+
+            <!-- Description -->
+            <VBox spacing="6">
+                <Label text="Description" styleClass="label"/>
+                <TextArea fx:id="descriptionField"
+                          promptText="Describe your quest..."
+                          prefHeight="80"
+                          maxWidth="440"
+                          wrapText="true"
+                          style="-fx-background-color:#0D1B2A;
+                                 -fx-text-fill:#E8EAF0;
+                                 -fx-border-color:#2A4A6B;
+                                 -fx-border-radius:6px;
+                                 -fx-background-radius:6px;
+                                 -fx-border-width:1.5px;
+                                 -fx-padding:10px;"/>
+            </VBox>
+
+            <!-- Type + Category row -->
+            <HBox spacing="16">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Quest Type" styleClass="label"/>
+                    <ComboBox fx:id="typeCombo"
+                              maxWidth="210"
+                              style="-fx-background-color:#0D1B2A;
+                                     -fx-text-fill:#E8EAF0;
+                                     -fx-border-color:#2A4A6B;
+                                     -fx-border-radius:6px;
+                                     -fx-border-width:1.5px;"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Category" styleClass="label"/>
+                    <ComboBox fx:id="categoryCombo"
+                              maxWidth="210"
+                              style="-fx-background-color:#0D1B2A;
+                                     -fx-text-fill:#E8EAF0;
+                                     -fx-border-color:#2A4A6B;
+                                     -fx-border-radius:6px;
+                                     -fx-border-width:1.5px;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Difficulty -->
+            <VBox spacing="6">
+                <Label text="Difficulty (1 = Easy, 5 = Legendary)"
+                       styleClass="label"/>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Slider fx:id="difficultySlider"
+                            min="1" max="5" value="1"
+                            majorTickUnit="1"
+                            minorTickCount="0"
+                            snapToTicks="true"
+                            showTickLabels="true"
+                            showTickMarks="true"
+                            prefWidth="300"
+                            style="-fx-control-inner-background:#0D1B2A;"/>
+                    <Label fx:id="difficultyLabel"
+                           text="1 - Easy"
+                           styleClass="label-gold"/>
+                </HBox>
+            </VBox>
+
+            <!-- Deadline -->
+            <VBox spacing="6">
+                <Label text="Deadline (optional)"
+                       styleClass="label"/>
+                <DatePicker fx:id="deadlinePicker"
+                            maxWidth="440"
+                            promptText="Pick a deadline..."
+                            style="-fx-background-color:#0D1B2A;
+                                   -fx-border-color:#2A4A6B;
+                                   -fx-border-radius:6px;
+                                   -fx-border-width:1.5px;"/>
+            </VBox>
+
+            <!-- Reward preview -->
+            <HBox spacing="20" alignment="CENTER"
+                  style="-fx-background-color:#0D1B2A;
+                         -fx-background-radius:8px;
+                         -fx-padding:12px 16px;">
+                <Label text="Rewards:"
+                       styleClass="label-muted"/>
+                <Label fx:id="xpPreviewLabel"
+                       text="XP: 50"
+                       styleClass="quest-xp"/>
+                <Label fx:id="goldPreviewLabel"
+                       text="Gold: 10"
+                       styleClass="quest-gold"/>
+            </HBox>
+
+            <!-- Message -->
+            <Label fx:id="messageLabel"
+                   text=""
+                   styleClass="label-error"
+                   wrapText="true"
+                   maxWidth="440"/>
+
+            <!-- Buttons -->
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button text="Cancel"
+                        styleClass="btn-secondary"
+                        onAction="#handleCancel"/>
+                <Button text="Create Quest"
+                        styleClass="btn-primary"
+                        onAction="#handleCreate"/>
+            </HBox>
+
+        </VBox>
+    </VBox>
+
+</StackPane>
+</file>
+
+<file path="src/main/resources/fxml/Dashboard.fxml">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.taskknight.controller.DashboardController"
+            stylesheets="@../css/dark-theme.css"
+            prefWidth="1100" prefHeight="720"
+            style="-fx-background-color:#0D1B2A;">
+
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="TaskKnight"
+                   style="-fx-text-fill:#C0A060;
+                          -fx-font-size:18px;
+                          -fx-font-weight:bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <HBox styleClass="gold-display" alignment="CENTER" spacing="6">
+                <Label text="Gold:"/>
+                <Label fx:id="goldLabel" text="0"
+                       styleClass="label-gold"
+                       style="-fx-font-size:15px;"/>
+            </HBox>
+            <Label fx:id="usernameLabel" text="Warrior"
+                   style="-fx-text-fill:#8A9BB0; -fx-font-size:13px;"/>
+            <Button text="Logout"
+                    styleClass="btn-secondary"
+                    onAction="#handleLogout"
+                    style="-fx-font-size:12px;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox styleClass="sidebar" spacing="2">
+            <Label text="MENU"
+                   style="-fx-text-fill:#4A6A8A;
+                          -fx-font-size:11px;
+                          -fx-font-weight:bold;
+                          -fx-padding:0 24px 8px 24px;"/>
+            <Button fx:id="btnDashboard"
+                    text="Dashboard"
+                    styleClass="nav-button, nav-button-active"
+                    onAction="#showDashboard"/>
+            <Button text="Quest Log"
+                    styleClass="nav-button"
+                    onAction="#showQuestLog"/>
+            <Button text="Tavern"
+                    styleClass="nav-button"
+                    onAction="#showTavern"/>
+            <Button text="Focus Timer"
+                    styleClass="nav-button"
+                    onAction="#showTimer"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Label text="v1.0 TaskKnight"
+                   style="-fx-text-fill:#2A4A6B;
+                          -fx-font-size:11px;
+                          -fx-padding:12px 24px 0 24px;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                    style="-fx-background-color:transparent;
+                           -fx-background:transparent;">
+            <HBox spacing="20" style="-fx-padding:24px;">
+
+                <VBox spacing="16" minWidth="260" maxWidth="260">
+
+                    <VBox styleClass="avatar-panel"
+                          spacing="12" alignment="CENTER">
+
+                        <StackPane styleClass="avatar-circle">
+                            <Label fx:id="avatarLabel"
+                                   text="K"
+                                   style="-fx-font-size:52px;
+              -fx-font-weight:bold;
+              -fx-text-fill:#C0A060;"/>
+                        </StackPane>
+
+                        <VBox alignment="CENTER" spacing="4">
+                            <Label fx:id="characterNameLabel"
+                                   text="Warrior"
+                                   style="-fx-font-size:18px;
+                                          -fx-font-weight:bold;
+                                          -fx-text-fill:#E8EAF0;"/>
+                            <Label fx:id="levelBadgeLabel"
+                                   text="Level 1"
+                                   styleClass="level-badge"/>
+                        </VBox>
+
+                        <VBox spacing="4" maxWidth="200">
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="HP"
+                                       styleClass="stat-label"/>
+                                <Pane HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="hpValueLabel"
+                                       text="100 / 100"
+                                       styleClass="stat-value"/>
+                            </HBox>
+                            <ProgressBar fx:id="hpBar"
+                                         progress="1.0"
+                                         maxWidth="200"
+                                         prefHeight="8"
+                                         styleClass="progress-bar, progress-bar-hp"/>
+                        </VBox>
+
+                        <VBox spacing="4" maxWidth="200">
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="XP"
+                                       styleClass="stat-label"/>
+                                <Pane HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="xpValueLabel"
+                                       text="0 / 100"
+                                       styleClass="stat-value"/>
+                            </HBox>
+                            <ProgressBar fx:id="xpBar"
+                                         progress="0.0"
+                                         maxWidth="200"
+                                         prefHeight="8"
+                                         styleClass="progress-bar, xp-bar"/>
+                        </VBox>
+
+                    </VBox>
+
+                    <VBox styleClass="card" spacing="12">
+                        <Label text="CHARACTER STATS"
+                               style="-fx-text-fill:#4A6A8A;
+                                      -fx-font-size:11px;
+                                      -fx-font-weight:bold;"/>
+                        <HBox spacing="8" alignment="CENTER">
+                            <VBox styleClass="stat-tile"
+                                  HBox.hgrow="ALWAYS">
+                                <Label fx:id="strengthLabel"
+                                       text="5"
+                                       styleClass="stat-tile-value"
+                                       style="-fx-text-fill:#FF7B72;"/>
+                                <Label text="STR"
+                                       styleClass="stat-tile-name"/>
+                            </VBox>
+                            <VBox styleClass="stat-tile"
+                                  HBox.hgrow="ALWAYS">
+                                <Label fx:id="intelligenceLabel"
+                                       text="5"
+                                       styleClass="stat-tile-value"
+                                       style="-fx-text-fill:#79C0FF;"/>
+                                <Label text="INT"
+                                       styleClass="stat-tile-name"/>
+                            </VBox>
+                            <VBox styleClass="stat-tile"
+                                  HBox.hgrow="ALWAYS">
+                                <Label fx:id="spiritLabel"
+                                       text="5"
+                                       styleClass="stat-tile-value"
+                                       style="-fx-text-fill:#D2A8FF;"/>
+                                <Label text="SPR"
+                                       styleClass="stat-tile-name"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                </VBox>
+
+                <VBox spacing="16" HBox.hgrow="ALWAYS">
+
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <VBox spacing="2">
+                            <Label text="Active Quests"
+                                   styleClass="section-header"/>
+                            <Label fx:id="questCountLabel"
+                                   text="0 quests awaiting"
+                                   styleClass="section-subheader"/>
+                        </VBox>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Button text="+ New Quest"
+                                styleClass="btn-primary"
+                                style="-fx-font-size:13px;
+                                       -fx-padding:8px 16px;"
+                                onAction="#showAddQuest"/>
+                    </HBox>
+
+                    <VBox fx:id="questListContainer" spacing="10">
+                        <Label fx:id="emptyQuestLabel"
+                               text="No active quests. Add one to begin!"
+                               styleClass="label-muted"
+                               wrapText="true"
+                               style="-fx-padding:20px 0;"/>
+                    </VBox>
+
+                </VBox>
+
+            </HBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
+</file>
+
+<file path="src/main/resources/fxml/LevelUp.fxml">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.taskknight.controller.LevelUpController"
+           stylesheets="@../css/dark-theme.css"
+           prefWidth="1100" prefHeight="720"
+           style="-fx-background-color:rgba(0,0,0,0.85);">
+
+    <VBox alignment="CENTER" spacing="24"
+          maxWidth="480"
+          style="-fx-background-color:#1A2E45;
+                 -fx-background-radius:20px;
+                 -fx-border-color:#C0A060;
+                 -fx-border-radius:20px;
+                 -fx-border-width:2.5px;
+                 -fx-padding:52px 48px;">
+
+        <Label text="LEVEL UP!"
+               style="-fx-font-size:48px;
+                      -fx-font-weight:bold;
+                      -fx-text-fill:#C0A060;"/>
+
+        <Label fx:id="levelLabel"
+               text="You reached Level 2!"
+               style="-fx-font-size:24px;
+                      -fx-text-fill:#E8EAF0;
+                      -fx-font-weight:bold;"/>
+
+        <Separator prefWidth="360"/>
+
+        <VBox spacing="12" alignment="CENTER">
+
+            <Label text="Rewards unlocked:"
+                   styleClass="label-muted"/>
+
+            <HBox spacing="24" alignment="CENTER">
+                <VBox alignment="CENTER" spacing="4"
+                      styleClass="stat-tile"
+                      style="-fx-min-width:110px;">
+                    <Label fx:id="hpBonusLabel"
+                           text="+10 HP"
+                           style="-fx-font-size:20px;
+                                  -fx-font-weight:bold;
+                                  -fx-text-fill:#4CAF82;"/>
+                    <Label text="Max HP restored"
+                           styleClass="stat-tile-name"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="4"
+                      styleClass="stat-tile"
+                      style="-fx-min-width:110px;">
+                    <Label fx:id="statBonusLabel"
+                           text="+2 Stats"
+                           style="-fx-font-size:20px;
+                                  -fx-font-weight:bold;
+                                  -fx-text-fill:#C0A060;"/>
+                    <Label text="All stats"
+                           styleClass="stat-tile-name"/>
+                </VBox>
+            </HBox>
+
+        </VBox>
+
+        <Separator prefWidth="360"/>
+
+        <Label fx:id="messageLabel"
+               text="Your legend grows stronger!"
+               styleClass="label-subtitle"
+               style="-fx-font-size:14px;"
+               wrapText="true"
+               maxWidth="360"/>
+
+        <Button text="Continue Your Quest"
+                styleClass="btn-primary"
+                style="-fx-padding:14px 32px;
+                       -fx-font-size:16px;"
+                onAction="#handleContinue"/>
+
+    </VBox>
+
+</StackPane>
+</file>
+
+<file path="src/main/resources/fxml/Login.fxml">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.taskknight.controller.AuthController"
+           stylesheets="@../css/dark-theme.css"
+           prefWidth="1100" prefHeight="720">
+
+    <VBox alignment="CENTER">
+        <VBox alignment="CENTER" spacing="20"
+              maxWidth="420" minWidth="380"
+              style="-fx-background-color:#1A2E45;
+                     -fx-background-radius:16px;
+                     -fx-border-color:#2A4A6B;
+                     -fx-border-radius:16px;
+                     -fx-border-width:1.5px;
+                     -fx-padding:48px 40px;">
+
+            <Label text="TaskKnight"
+                   styleClass="label-title"
+                   style="-fx-font-size:32px;"/>
+
+            <Label text="Your quest awaits, warrior."
+                   styleClass="label-subtitle"/>
+
+            <Separator prefWidth="320"/>
+
+            <VBox spacing="6" maxWidth="340">
+                <Label text="Username" styleClass="label"/>
+                <TextField fx:id="usernameField"
+                           promptText="Enter your username"
+                           maxWidth="340"/>
+            </VBox>
+
+            <VBox spacing="6" maxWidth="340">
+                <Label text="Password" styleClass="label"/>
+                <PasswordField fx:id="passwordField"
+                               promptText="Enter your password"
+                               maxWidth="340"/>
+            </VBox>
+
+            <Label fx:id="messageLabel"
+                   styleClass="label-error"
+                   text=""
+                   wrapText="true"
+                   maxWidth="340"/>
+
+            <Button fx:id="loginButton"
+                    text="Enter the Kingdom"
+                    styleClass="btn-primary"
+                    maxWidth="340"
+                    onAction="#handleLogin"/>
+
+            <Separator prefWidth="320"/>
+
+            <HBox alignment="CENTER" spacing="6">
+                <Label text="New warrior?"
+                       styleClass="label-muted"/>
+                <Button text="Create Account"
+                        styleClass="btn-secondary"
+                        onAction="#showRegister"/>
+            </HBox>
+
+        </VBox>
+    </VBox>
+
+</StackPane>
+</file>
+
+<file path="src/main/resources/fxml/QuestLog.fxml">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.taskknight.controller.QuestLogController"
+            stylesheets="@../css/dark-theme.css"
+            prefWidth="1100" prefHeight="720"
+            style="-fx-background-color:#0D1B2A;">
+
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="TaskKnight"
+                   style="-fx-text-fill:#C0A060;
+                          -fx-font-size:18px;
+                          -fx-font-weight:bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label fx:id="goldLabel" text="Gold: 0"
+                   styleClass="label-gold"/>
+            <Label fx:id="usernameLabel" text="Warrior"
+                   style="-fx-text-fill:#8A9BB0;
+                          -fx-font-size:13px;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox styleClass="sidebar" spacing="2">
+            <Label text="MENU"
+                   style="-fx-text-fill:#4A6A8A;
+                          -fx-font-size:11px;
+                          -fx-font-weight:bold;
+                          -fx-padding:0 24px 8px 24px;"/>
+            <Button text="Dashboard"
+                    styleClass="nav-button"
+                    onAction="#showDashboard"/>
+            <Button text="Quest Log"
+                    styleClass="nav-button, nav-button-active"
+                    onAction="#showQuestLog"/>
+            <Button text="Tavern"
+                    styleClass="nav-button"
+                    onAction="#showTavern"/>
+            <Button text="Focus Timer"
+                    styleClass="nav-button"
+                    onAction="#showTimer"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Label text="v1.0 TaskKnight"
+                   style="-fx-text-fill:#2A4A6B;
+                          -fx-font-size:11px;
+                          -fx-padding:12px 24px 0 24px;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="0"
+              style="-fx-padding:24px; -fx-spacing:16px;">
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="12"
+                  style="-fx-padding:0 0 16px 0;">
+                <VBox spacing="2">
+                    <Label text="Quest Log"
+                           styleClass="section-header"
+                           style="-fx-font-size:22px;"/>
+                    <Label fx:id="summaryLabel"
+                           text="All your quests"
+                           styleClass="section-subheader"/>
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="+ New Quest"
+                        styleClass="btn-primary"
+                        style="-fx-padding:8px 20px;"
+                        onAction="#showAddQuest"/>
+            </HBox>
+
+            <!-- Filter tabs -->
+            <HBox spacing="8"
+                  style="-fx-padding:0 0 16px 0;">
+                <Button fx:id="btnAll" text="All"
+                        styleClass="btn-primary"
+                        style="-fx-padding:6px 16px;
+                               -fx-font-size:13px;"
+                        onAction="#filterAll"/>
+                <Button fx:id="btnActive" text="Active"
+                        styleClass="btn-secondary"
+                        style="-fx-padding:6px 16px;
+                               -fx-font-size:13px;
+                               -fx-underline:false;"
+                        onAction="#filterActive"/>
+                <Button fx:id="btnCompleted" text="Completed"
+                        styleClass="btn-secondary"
+                        style="-fx-padding:6px 16px;
+                               -fx-font-size:13px;
+                               -fx-underline:false;"
+                        onAction="#filterCompleted"/>
+            </HBox>
+
+            <!-- Quest scroll list -->
+            <ScrollPane fitToWidth="true"
+                        VBox.vgrow="ALWAYS"
+                        hbarPolicy="NEVER"
+                        style="-fx-background:transparent;
+                               -fx-background-color:transparent;">
+                <VBox fx:id="questContainer"
+                      spacing="10"
+                      style="-fx-padding:4px 4px 4px 0;">
+                    <Label fx:id="emptyLabel"
+                           text="No quests yet. Create your first quest!"
+                           styleClass="label-muted"
+                           style="-fx-padding:20px 0;"/>
+                </VBox>
+            </ScrollPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>
+</file>
+
+<file path="src/main/resources/fxml/Register.fxml">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.taskknight.controller.AuthController"
+           stylesheets="@../css/dark-theme.css"
+           prefWidth="1100" prefHeight="720">
+
+    <VBox alignment="CENTER">
+        <VBox alignment="CENTER" spacing="18"
+              maxWidth="420" minWidth="380"
+              style="-fx-background-color:#1A2E45;
+                     -fx-background-radius:16px;
+                     -fx-border-color:#2A4A6B;
+                     -fx-border-radius:16px;
+                     -fx-border-width:1.5px;
+                     -fx-padding:44px 40px;">
+
+            <Label text="Join TaskKnight"
+                   styleClass="label-title"
+                   style="-fx-font-size:28px;"/>
+
+            <Label text="Forge your legend."
+                   styleClass="label-subtitle"/>
+
+            <Separator prefWidth="320"/>
+
+            <VBox spacing="6" maxWidth="340">
+                <Label text="Choose a Username" styleClass="label"/>
+                <TextField fx:id="usernameField"
+                           promptText="3 to 20 characters"
+                           maxWidth="340"/>
+            </VBox>
+
+            <VBox spacing="6" maxWidth="340">
+                <Label text="Choose a Password" styleClass="label"/>
+                <PasswordField fx:id="passwordField"
+                               promptText="At least 6 characters"
+                               maxWidth="340"/>
+            </VBox>
+
+            <VBox spacing="6" maxWidth="340">
+                <Label text="Confirm Password" styleClass="label"/>
+                <PasswordField fx:id="confirmPasswordField"
+                               promptText="Repeat your password"
+                               maxWidth="340"/>
+            </VBox>
+
+            <Label fx:id="messageLabel"
+                   text=""
+                   wrapText="true"
+                   maxWidth="340"
+                   styleClass="label-error"/>
+
+            <Button fx:id="registerButton"
+                    text="Begin My Quest"
+                    styleClass="btn-primary"
+                    maxWidth="340"
+                    onAction="#handleRegister"/>
+
+            <Separator prefWidth="320"/>
+
+            <HBox alignment="CENTER" spacing="6">
+                <Label text="Already a warrior?"
+                       styleClass="label-muted"/>
+                <Button text="Sign In"
+                        styleClass="btn-secondary"
+                        onAction="#showLogin"/>
+            </HBox>
+
+        </VBox>
+    </VBox>
+
+</StackPane>
+</file>
+
+<file path="src/main/resources/fxml/Tavern.fxml">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.taskknight.controller.TavernController"
+            stylesheets="@../css/dark-theme.css"
+            prefWidth="1100" prefHeight="720"
+            style="-fx-background-color:#0D1B2A;">
+
+    <top>
+        <HBox styleClass="top-bar"
+              alignment="CENTER_LEFT" spacing="16">
+            <Label text="TaskKnight"
+                   style="-fx-text-fill:#C0A060;
+                          -fx-font-size:18px;
+                          -fx-font-weight:bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <HBox styleClass="gold-display"
+                  alignment="CENTER" spacing="6">
+                <Label text="Gold:"/>
+                <Label fx:id="goldLabel" text="0"
+                       styleClass="label-gold"
+                       style="-fx-font-size:15px;"/>
+            </HBox>
+            <Label fx:id="usernameLabel" text="Warrior"
+                   style="-fx-text-fill:#8A9BB0;
+                          -fx-font-size:13px;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox styleClass="sidebar" spacing="2">
+            <Label text="MENU"
+                   style="-fx-text-fill:#4A6A8A;
+                          -fx-font-size:11px;
+                          -fx-font-weight:bold;
+                          -fx-padding:0 24px 8px 24px;"/>
+            <Button text="Dashboard"
+                    styleClass="nav-button"
+                    onAction="#showDashboard"/>
+            <Button text="Quest Log"
+                    styleClass="nav-button"
+                    onAction="#showQuestLog"/>
+            <Button text="Tavern"
+                    styleClass="nav-button, nav-button-active"
+                    onAction="#showTavern"/>
+            <Button text="Focus Timer"
+                    styleClass="nav-button"
+                    onAction="#showTimer"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Label text="v1.0 TaskKnight"
+                   style="-fx-text-fill:#2A4A6B;
+                          -fx-font-size:11px;
+                          -fx-padding:12px 24px 0 24px;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox style="-fx-padding:24px;" spacing="20">
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2">
+                    <Label text="The Tavern"
+                           styleClass="section-header"
+                           style="-fx-font-size:22px;"/>
+                    <Label text="Spend your hard-earned gold on real rewards"
+                           styleClass="section-subheader"/>
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="+ Add Reward"
+                        styleClass="btn-primary"
+                        style="-fx-padding:8px 20px;"
+                        onAction="#showAddReward"/>
+            </HBox>
+
+            <!-- Add reward form (hidden by default) -->
+            <VBox fx:id="addRewardForm"
+                  spacing="12"
+                  managed="false"
+                  visible="false"
+                  style="-fx-background-color:#1A2E45;
+                         -fx-background-radius:12px;
+                         -fx-border-color:#C0A060;
+                         -fx-border-radius:12px;
+                         -fx-border-width:1px;
+                         -fx-padding:20px;">
+
+                <Label text="New Reward"
+                       styleClass="section-header"
+                       style="-fx-font-size:16px;"/>
+
+                <HBox spacing="12">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Reward Title"
+                               styleClass="label"/>
+                        <TextField fx:id="rewardTitleField"
+                                   promptText="e.g. Watch a movie"
+                                   maxWidth="300"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="Gold Cost"
+                               styleClass="label"/>
+                        <TextField fx:id="rewardCostField"
+                                   promptText="50"
+                                   maxWidth="100"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="6">
+                    <Label text="Description (optional)"
+                           styleClass="label"/>
+                    <TextField fx:id="rewardDescField"
+                               promptText="Describe your reward..."
+                               maxWidth="500"/>
+                </VBox>
+
+                <Label fx:id="formMessageLabel"
+                       text="" styleClass="label-error"/>
+
+                <HBox spacing="10"
+                      alignment="CENTER_RIGHT">
+                    <Button text="Cancel"
+                            styleClass="btn-secondary"
+                            onAction="#hideAddReward"/>
+                    <Button text="Save Reward"
+                            styleClass="btn-primary"
+                            style="-fx-padding:8px 20px;"
+                            onAction="#handleSaveReward"/>
+                </HBox>
+            </VBox>
+
+            <!-- Notification label -->
+            <Label fx:id="notificationLabel"
+                   text=""
+                   styleClass="label-success"
+                   style="-fx-font-size:14px;"/>
+
+            <!-- Rewards list -->
+            <ScrollPane fitToWidth="true"
+                        VBox.vgrow="ALWAYS"
+                        hbarPolicy="NEVER"
+                        style="-fx-background:transparent;
+                               -fx-background-color:transparent;">
+                <VBox fx:id="rewardContainer"
+                      spacing="10"
+                      style="-fx-padding:4px 4px 4px 0;">
+                    <Label fx:id="emptyLabel"
+                           text="No rewards yet. Add one above!"
+                           styleClass="label-muted"
+                           style="-fx-padding:20px 0;"/>
+                </VBox>
+            </ScrollPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>
+</file>
+
+<file path="src/main/resources/fxml/TimerOverlay.fxml">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.taskknight.controller.TimerController"
+      stylesheets="@../css/dark-theme.css"
+      alignment="CENTER"
+      spacing="16"
+      prefWidth="300" prefHeight="340"
+      style="-fx-background-color:#111E2E;
+             -fx-border-color:#C0A060;
+             -fx-border-width:2px;
+             -fx-border-radius:16px;
+             -fx-background-radius:16px;
+             -fx-padding:28px 24px;">
+
+    <!-- Title -->
+    <Label text="Focus Timer"
+           style="-fx-text-fill:#C0A060;
+                  -fx-font-size:16px;
+                  -fx-font-weight:bold;"/>
+
+    <!-- State label -->
+    <Label fx:id="stateLabel"
+           text="Ready"
+           style="-fx-text-fill:#8A9BB0;
+                  -fx-font-size:13px;"/>
+
+    <!-- Big time display -->
+    <Label fx:id="timeLabel"
+           text="25:00"
+           style="-fx-text-fill:#E8EAF0;
+                  -fx-font-size:52px;
+                  -fx-font-weight:bold;
+                  -fx-font-family:'Courier New';"/>
+
+    <!-- Progress bar -->
+    <ProgressBar fx:id="timerProgress"
+                 progress="1.0"
+                 prefWidth="240"
+                 prefHeight="6"
+                 styleClass="progress-bar"
+                 style="-fx-accent:#C0A060;"/>
+
+    <!-- Pomodoro count -->
+    <Label fx:id="pomodoroCountLabel"
+           text="Pomodoros: 0"
+           styleClass="label-muted"/>
+
+    <!-- Control buttons -->
+    <HBox spacing="10" alignment="CENTER">
+
+        <Button fx:id="startBtn"
+                text="Start"
+                styleClass="btn-primary"
+                style="-fx-padding:10px 20px;
+                       -fx-font-size:14px;"
+                onAction="#handleStart"/>
+
+        <Button fx:id="pauseBtn"
+                text="Pause"
+                styleClass="btn-secondary"
+                style="-fx-padding:10px 20px;
+                       -fx-font-size:14px;
+                       -fx-underline:false;
+                       -fx-border-color:#2A4A6B;
+                       -fx-border-radius:8px;
+                       -fx-background-color:#1A2E45;"
+                onAction="#handlePause"/>
+
+        <Button text="Reset"
+                style="-fx-background-color:#2A1A1A;
+                       -fx-text-fill:#E05555;
+                       -fx-border-radius:8px;
+                       -fx-background-radius:8px;
+                       -fx-padding:10px 16px;
+                       -fx-cursor:hand;"
+                onAction="#handleReset"/>
+
+    </HBox>
+
+    <!-- Close -->
+    <Button text="Close"
+            styleClass="btn-secondary"
+            style="-fx-font-size:12px;"
+            onAction="#handleClose"/>
+
+</VBox>
+</file>
+
+</files>

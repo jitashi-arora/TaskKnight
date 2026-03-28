@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.taskknight.controller.AddQuestController"
+           stylesheets="@../css/dark-theme.css"
+           prefWidth="1100" prefHeight="720"
+           style="-fx-background-color:#0D1B2A;">
+
+    <VBox alignment="CENTER">
+        <VBox spacing="20" maxWidth="520" minWidth="460"
+              style="-fx-background-color:#1A2E45;
+                     -fx-background-radius:16px;
+                     -fx-border-color:#2A4A6B;
+                     -fx-border-radius:16px;
+                     -fx-border-width:1.5px;
+                     -fx-padding:40px;">
+
+            <Label text="Create New Quest"
+                   styleClass="label-title"
+                   style="-fx-font-size:24px;"/>
+
+            <Separator/>
+
+            <!-- Title -->
+            <VBox spacing="6">
+                <Label text="Quest Title *" styleClass="label"/>
+                <TextField fx:id="titleField"
+                           promptText="What is your quest?"
+                           maxWidth="440"/>
+            </VBox>
+
+            <!-- Description -->
+            <VBox spacing="6">
+                <Label text="Description" styleClass="label"/>
+                <TextArea fx:id="descriptionField"
+                          promptText="Describe your quest..."
+                          prefHeight="80"
+                          maxWidth="440"
+                          wrapText="true"
+                          style="-fx-background-color:#0D1B2A;
+                                 -fx-text-fill:#E8EAF0;
+                                 -fx-border-color:#2A4A6B;
+                                 -fx-border-radius:6px;
+                                 -fx-background-radius:6px;
+                                 -fx-border-width:1.5px;
+                                 -fx-padding:10px;"/>
+            </VBox>
+
+            <!-- Type + Category row -->
+            <HBox spacing="16">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Quest Type" styleClass="label"/>
+                    <ComboBox fx:id="typeCombo"
+                              maxWidth="210"
+                              style="-fx-background-color:#0D1B2A;
+                                     -fx-text-fill:#E8EAF0;
+                                     -fx-border-color:#2A4A6B;
+                                     -fx-border-radius:6px;
+                                     -fx-border-width:1.5px;"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Category" styleClass="label"/>
+                    <ComboBox fx:id="categoryCombo"
+                              maxWidth="210"
+                              style="-fx-background-color:#0D1B2A;
+                                     -fx-text-fill:#E8EAF0;
+                                     -fx-border-color:#2A4A6B;
+                                     -fx-border-radius:6px;
+                                     -fx-border-width:1.5px;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Difficulty -->
+            <VBox spacing="6">
+                <Label text="Difficulty (1 = Easy, 5 = Legendary)"
+                       styleClass="label"/>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Slider fx:id="difficultySlider"
+                            min="1" max="5" value="1"
+                            majorTickUnit="1"
+                            minorTickCount="0"
+                            snapToTicks="true"
+                            showTickLabels="true"
+                            showTickMarks="true"
+                            prefWidth="300"
+                            style="-fx-control-inner-background:#0D1B2A;"/>
+                    <Label fx:id="difficultyLabel"
+                           text="1 - Easy"
+                           styleClass="label-gold"/>
+                </HBox>
+            </VBox>
+
+            <!-- Deadline -->
+            <VBox spacing="6">
+                <Label text="Deadline (optional)"
+                       styleClass="label"/>
+                <DatePicker fx:id="deadlinePicker"
+                            maxWidth="440"
+                            promptText="Pick a deadline..."
+                            style="-fx-background-color:#0D1B2A;
+                                   -fx-border-color:#2A4A6B;
+                                   -fx-border-radius:6px;
+                                   -fx-border-width:1.5px;"/>
+            </VBox>
+
+            <!-- Reward preview -->
+            <HBox spacing="20" alignment="CENTER"
+                  style="-fx-background-color:#0D1B2A;
+                         -fx-background-radius:8px;
+                         -fx-padding:12px 16px;">
+                <Label text="Rewards:"
+                       styleClass="label-muted"/>
+                <Label fx:id="xpPreviewLabel"
+                       text="XP: 50"
+                       styleClass="quest-xp"/>
+                <Label fx:id="goldPreviewLabel"
+                       text="Gold: 10"
+                       styleClass="quest-gold"/>
+            </HBox>
+
+            <!-- Message -->
+            <Label fx:id="messageLabel"
+                   text=""
+                   styleClass="label-error"
+                   wrapText="true"
+                   maxWidth="440"/>
+
+            <!-- Buttons -->
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button text="Cancel"
+                        styleClass="btn-secondary"
+                        onAction="#handleCancel"/>
+                <Button text="Create Quest"
+                        styleClass="btn-primary"
+                        onAction="#handleCreate"/>
+            </HBox>
+
+        </VBox>
+    </VBox>
+
+</StackPane>

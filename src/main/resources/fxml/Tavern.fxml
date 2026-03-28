@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.taskknight.controller.TavernController"
+            stylesheets="@../css/dark-theme.css"
+            prefWidth="1100" prefHeight="720"
+            style="-fx-background-color:#0D1B2A;">
+
+    <top>
+        <HBox styleClass="top-bar"
+              alignment="CENTER_LEFT" spacing="16">
+            <Label text="TaskKnight"
+                   style="-fx-text-fill:#C0A060;
+                          -fx-font-size:18px;
+                          -fx-font-weight:bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <HBox styleClass="gold-display"
+                  alignment="CENTER" spacing="6">
+                <Label text="Gold:"/>
+                <Label fx:id="goldLabel" text="0"
+                       styleClass="label-gold"
+                       style="-fx-font-size:15px;"/>
+            </HBox>
+            <Label fx:id="usernameLabel" text="Warrior"
+                   style="-fx-text-fill:#8A9BB0;
+                          -fx-font-size:13px;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox styleClass="sidebar" spacing="2">
+            <Label text="MENU"
+                   style="-fx-text-fill:#4A6A8A;
+                          -fx-font-size:11px;
+                          -fx-font-weight:bold;
+                          -fx-padding:0 24px 8px 24px;"/>
+            <Button text="Dashboard"
+                    styleClass="nav-button"
+                    onAction="#showDashboard"/>
+            <Button text="Quest Log"
+                    styleClass="nav-button"
+                    onAction="#showQuestLog"/>
+            <Button text="Tavern"
+                    styleClass="nav-button, nav-button-active"
+                    onAction="#showTavern"/>
+            <Button text="Focus Timer"
+                    styleClass="nav-button"
+                    onAction="#showTimer"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Label text="v1.0 TaskKnight"
+                   style="-fx-text-fill:#2A4A6B;
+                          -fx-font-size:11px;
+                          -fx-padding:12px 24px 0 24px;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox style="-fx-padding:24px;" spacing="20">
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2">
+                    <Label text="The Tavern"
+                           styleClass="section-header"
+                           style="-fx-font-size:22px;"/>
+                    <Label text="Spend your hard-earned gold on real rewards"
+                           styleClass="section-subheader"/>
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="+ Add Reward"
+                        styleClass="btn-primary"
+                        style="-fx-padding:8px 20px;"
+                        onAction="#showAddReward"/>
+            </HBox>
+
+            <!-- Add reward form (hidden by default) -->
+            <VBox fx:id="addRewardForm"
+                  spacing="12"
+                  managed="false"
+                  visible="false"
+                  style="-fx-background-color:#1A2E45;
+                         -fx-background-radius:12px;
+                         -fx-border-color:#C0A060;
+                         -fx-border-radius:12px;
+                         -fx-border-width:1px;
+                         -fx-padding:20px;">
+
+                <Label text="New Reward"
+                       styleClass="section-header"
+                       style="-fx-font-size:16px;"/>
+
+                <HBox spacing="12">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Reward Title"
+                               styleClass="label"/>
+                        <TextField fx:id="rewardTitleField"
+                                   promptText="e.g. Watch a movie"
+                                   maxWidth="300"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="Gold Cost"
+                               styleClass="label"/>
+                        <TextField fx:id="rewardCostField"
+                                   promptText="50"
+                                   maxWidth="100"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="6">
+                    <Label text="Description (optional)"
+                           styleClass="label"/>
+                    <TextField fx:id="rewardDescField"
+                               promptText="Describe your reward..."
+                               maxWidth="500"/>
+                </VBox>
+
+                <Label fx:id="formMessageLabel"
+                       text="" styleClass="label-error"/>
+
+                <HBox spacing="10"
+                      alignment="CENTER_RIGHT">
+                    <Button text="Cancel"
+                            styleClass="btn-secondary"
+                            onAction="#hideAddReward"/>
+                    <Button text="Save Reward"
+                            styleClass="btn-primary"
+                            style="-fx-padding:8px 20px;"
+                            onAction="#handleSaveReward"/>
+                </HBox>
+            </VBox>
+
+            <!-- Notification label -->
+            <Label fx:id="notificationLabel"
+                   text=""
+                   styleClass="label-success"
+                   style="-fx-font-size:14px;"/>
+
+            <!-- Rewards list -->
+            <ScrollPane fitToWidth="true"
+                        VBox.vgrow="ALWAYS"
+                        hbarPolicy="NEVER"
+                        style="-fx-background:transparent;
+                               -fx-background-color:transparent;">
+                <VBox fx:id="rewardContainer"
+                      spacing="10"
+                      style="-fx-padding:4px 4px 4px 0;">
+                    <Label fx:id="emptyLabel"
+                           text="No rewards yet. Add one above!"
+                           styleClass="label-muted"
+                           style="-fx-padding:20px 0;"/>
+                </VBox>
+            </ScrollPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>

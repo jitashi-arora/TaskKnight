@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.taskknight.controller.QuestLogController"
+            stylesheets="@../css/dark-theme.css"
+            prefWidth="1100" prefHeight="720"
+            style="-fx-background-color:#0D1B2A;">
+
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="TaskKnight"
+                   style="-fx-text-fill:#C0A060;
+                          -fx-font-size:18px;
+                          -fx-font-weight:bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label fx:id="goldLabel" text="Gold: 0"
+                   styleClass="label-gold"/>
+            <Label fx:id="usernameLabel" text="Warrior"
+                   style="-fx-text-fill:#8A9BB0;
+                          -fx-font-size:13px;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox styleClass="sidebar" spacing="2">
+            <Label text="MENU"
+                   style="-fx-text-fill:#4A6A8A;
+                          -fx-font-size:11px;
+                          -fx-font-weight:bold;
+                          -fx-padding:0 24px 8px 24px;"/>
+            <Button text="Dashboard"
+                    styleClass="nav-button"
+                    onAction="#showDashboard"/>
+            <Button text="Quest Log"
+                    styleClass="nav-button, nav-button-active"
+                    onAction="#showQuestLog"/>
+            <Button text="Tavern"
+                    styleClass="nav-button"
+                    onAction="#showTavern"/>
+            <Button text="Focus Timer"
+                    styleClass="nav-button"
+                    onAction="#showTimer"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Label text="v1.0 TaskKnight"
+                   style="-fx-text-fill:#2A4A6B;
+                          -fx-font-size:11px;
+                          -fx-padding:12px 24px 0 24px;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="0"
+              style="-fx-padding:24px; -fx-spacing:16px;">
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="12"
+                  style="-fx-padding:0 0 16px 0;">
+                <VBox spacing="2">
+                    <Label text="Quest Log"
+                           styleClass="section-header"
+                           style="-fx-font-size:22px;"/>
+                    <Label fx:id="summaryLabel"
+                           text="All your quests"
+                           styleClass="section-subheader"/>
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="+ New Quest"
+                        styleClass="btn-primary"
+                        style="-fx-padding:8px 20px;"
+                        onAction="#showAddQuest"/>
+            </HBox>
+
+            <!-- Filter tabs -->
+            <HBox spacing="8"
+                  style="-fx-padding:0 0 16px 0;">
+                <Button fx:id="btnAll" text="All"
+                        styleClass="btn-primary"
+                        style="-fx-padding:6px 16px;
+                               -fx-font-size:13px;"
+                        onAction="#filterAll"/>
+                <Button fx:id="btnActive" text="Active"
+                        styleClass="btn-secondary"
+                        style="-fx-padding:6px 16px;
+                               -fx-font-size:13px;
+                               -fx-underline:false;"
+                        onAction="#filterActive"/>
+                <Button fx:id="btnCompleted" text="Completed"
+                        styleClass="btn-secondary"
+                        style="-fx-padding:6px 16px;
+                               -fx-font-size:13px;
+                               -fx-underline:false;"
+                        onAction="#filterCompleted"/>
+            </HBox>
+
+            <!-- Quest scroll list -->
+            <ScrollPane fitToWidth="true"
+                        VBox.vgrow="ALWAYS"
+                        hbarPolicy="NEVER"
+                        style="-fx-background:transparent;
+                               -fx-background-color:transparent;">
+                <VBox fx:id="questContainer"
+                      spacing="10"
+                      style="-fx-padding:4px 4px 4px 0;">
+                    <Label fx:id="emptyLabel"
+                           text="No quests yet. Create your first quest!"
+                           styleClass="label-muted"
+                           style="-fx-padding:20px 0;"/>
+                </VBox>
+            </ScrollPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>

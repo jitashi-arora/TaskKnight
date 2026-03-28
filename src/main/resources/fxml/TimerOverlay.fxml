@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.taskknight.controller.TimerController"
+      stylesheets="@../css/dark-theme.css"
+      alignment="CENTER"
+      spacing="16"
+      prefWidth="300" prefHeight="340"
+      style="-fx-background-color:#111E2E;
+             -fx-border-color:#C0A060;
+             -fx-border-width:2px;
+             -fx-border-radius:16px;
+             -fx-background-radius:16px;
+             -fx-padding:28px 24px;">
+
+    <!-- Title -->
+    <Label text="Focus Timer"
+           style="-fx-text-fill:#C0A060;
+                  -fx-font-size:16px;
+                  -fx-font-weight:bold;"/>
+
+    <!-- State label -->
+    <Label fx:id="stateLabel"
+           text="Ready"
+           style="-fx-text-fill:#8A9BB0;
+                  -fx-font-size:13px;"/>
+
+    <!-- Big time display -->
+    <Label fx:id="timeLabel"
+           text="25:00"
+           style="-fx-text-fill:#E8EAF0;
+                  -fx-font-size:52px;
+                  -fx-font-weight:bold;
+                  -fx-font-family:'Courier New';"/>
+
+    <!-- Progress bar -->
+    <ProgressBar fx:id="timerProgress"
+                 progress="1.0"
+                 prefWidth="240"
+                 prefHeight="6"
+                 styleClass="progress-bar"
+                 style="-fx-accent:#C0A060;"/>
+
+    <!-- Pomodoro count -->
+    <Label fx:id="pomodoroCountLabel"
+           text="Pomodoros: 0"
+           styleClass="label-muted"/>
+
+    <!-- Control buttons -->
+    <HBox spacing="10" alignment="CENTER">
+
+        <Button fx:id="startBtn"
+                text="Start"
+                styleClass="btn-primary"
+                style="-fx-padding:10px 20px;
+                       -fx-font-size:14px;"
+                onAction="#handleStart"/>
+
+        <Button fx:id="pauseBtn"
+                text="Pause"
+                styleClass="btn-secondary"
+                style="-fx-padding:10px 20px;
+                       -fx-font-size:14px;
+                       -fx-underline:false;
+                       -fx-border-color:#2A4A6B;
+                       -fx-border-radius:8px;
+                       -fx-background-color:#1A2E45;"
+                onAction="#handlePause"/>
+
+        <Button text="Reset"
+                style="-fx-background-color:#2A1A1A;
+                       -fx-text-fill:#E05555;
+                       -fx-border-radius:8px;
+                       -fx-background-radius:8px;
+                       -fx-padding:10px 16px;
+                       -fx-cursor:hand;"
+                onAction="#handleReset"/>
+
+    </HBox>
+
+    <!-- Close -->
+    <Button text="Close"
+            styleClass="btn-secondary"
+            style="-fx-font-size:12px;"
+            onAction="#handleClose"/>
+
+</VBox>
