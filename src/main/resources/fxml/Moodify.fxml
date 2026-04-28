@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.taskknight.controller.MoodifyController"
+      stylesheets="@../css/dark-theme.css"
+      alignment="CENTER"
+      spacing="20"
+      prefWidth="350" prefHeight="320"
+      style="-fx-background-color:#111E2E; -fx-border-color:#C0A060; -fx-border-width:2px; -fx-border-radius:15px; -fx-background-radius:15px; -fx-padding:25px;">
+
+    <VBox alignment="CENTER" spacing="5">
+        <Label text="MOODIFY" style="-fx-text-fill:#C0A060; -fx-font-size:22px; -fx-font-weight:bold;"/>
+        <Label text="Select your break vibe" styleClass="label-muted"/>
+    </VBox>
+
+    <GridPane hgap="10" vgap="10" alignment="CENTER">
+        <Button text="🌊 Chill" onAction="#playChill" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-min-width:120px; -fx-background-color:#1A2E45; -fx-text-fill:#79C0FF;"/>
+        <Button text="✨ Happy" onAction="#playHappy" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-min-width:120px; -fx-background-color:#1A2E45; -fx-text-fill:#FFD700;"/>
+        <Button text="🧘 Relax" onAction="#playRelax" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-min-width:120px; -fx-background-color:#1A2E45; -fx-text-fill:#4CAF82;"/>
+        <Button text="🔥 Work" onAction="#playMotivational" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-min-width:120px; -fx-background-color:#1A2E45; -fx-text-fill:#FF7B72;"/>
+    </GridPane>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="⏸" onAction="#handlePause" style="-fx-background-radius:50px; -fx-min-width:45px; -fx-min-height:45px; -fx-background-color:#C0A060;"/>
+        <Button text="Stop &amp; Close" onAction="#handleClose" styleClass="btn-secondary" style="-fx-text-fill:#E05555; -fx-border-color:#E05555;"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" text="Music is silent" styleClass="label-muted" style="-fx-font-size:11px;"/>
+</VBox>

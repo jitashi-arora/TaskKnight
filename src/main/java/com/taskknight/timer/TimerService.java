@@ -23,7 +23,7 @@ public class TimerService {
     }
 
     // ── Constants ─────────────────────────────────────────────
-    public static final int FOCUS_SECONDS = 25 * 60;
+    public static final int FOCUS_SECONDS = 10;
     public static final int BREAK_SECONDS = 5  * 60;
 
     // ── Observable properties (bound to UI labels) ────────────

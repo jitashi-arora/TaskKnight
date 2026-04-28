@@ -18,7 +18,12 @@
     </properties>
 
     <dependencies>
-
+<!-- JavaFX Media (Required for playing music/audio) -->
+<dependency>
+    <groupId>org.openjfx</groupId>
+    <artifactId>javafx-media</artifactId>
+    <version>${javafx.version}</version>
+</dependency>
         <!-- JavaFX Controls (buttons, tables, lists) -->
         <dependency>
             <groupId>org.openjfx</groupId>
