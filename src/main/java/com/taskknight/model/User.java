@@ -7,13 +7,24 @@ import java.time.LocalDateTime;
  * Maps directly to the 'users' table in SQLite.
  */
 public class User {
+    private String avatarPath;
 
+    public String getAvatarPath() { return avatarPath; }
+    public void setAvatarPath(String path) { this.avatarPath = path; }
     private int id;
     private String username;
     private String passwordHash;
     private String salt;
     private LocalDateTime createdAt;
+    private int currentStreak;
+    private String lastLoginDate; // Stored as "YYYY-MM-DD"
 
+    // Add these Getters and Setters
+    public int getCurrentStreak() { return currentStreak; }
+    public void setCurrentStreak(int s) { this.currentStreak = s; }
+
+    public String getLastLoginDate() { return lastLoginDate; }
+    public void setLastLoginDate(String d) { this.lastLoginDate = d; }
     // ── Constructors ──────────────────────────────────────────
 
     public User() {}

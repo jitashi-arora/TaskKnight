@@ -1,6 +1,8 @@
 package com.taskknight;
 
 import com.taskknight.db.DatabaseManager;
+import com.taskknight.model.User;            // ADDED: Needed to use the User object
+import com.taskknight.service.StreakService; // ADDED: Needed to use the StreakService
 import com.taskknight.service.PenaltyService;
 import com.taskknight.util.SessionManager;
 import javafx.application.Application;
@@ -43,29 +45,24 @@ public class Main extends Application {
     }
 
     /**
-     * Called after login — checks for overdue quests
-     * and applies penalties before loading the dashboard.
+     * Called after login — checks for overdue quests,
+     * processes streaks, and applies penalties.
      */
     public static void runPostLoginChecks() {
         if (!SessionManager.getInstance().isLoggedIn())
             return;
 
-        // Process daily quest resets
-        int userId = SessionManager.getInstance()
-                .getCurrentUser().getId();
+        // Get the logged in user
+        User user = SessionManager.getInstance().getCurrentUser();
 
-        // Check penalties
-        PenaltyService penaltyService =
-                new PenaltyService();
-        PenaltyService.PenaltyResult result =
-                penaltyService.checkAndApplyPenalties();
+        // ── STREAK CHECK ──────────────────────────────
+        // This calculates if the fire grows or resets
+        StreakService streakService = new StreakService();
+        streakService.processStreak(user);
 
-        if (result.questsFailed() > 0) {
-            System.out.println("[Main] Penalties applied: "
-                    + result.questsFailed()
-                    + " quests failed, -"
-                    + result.totalHpLost() + " HP");
-        }
+        // ── PENALTY CHECK ─────────────────────────────
+        PenaltyService penaltyService = new PenaltyService();
+        penaltyService.checkAndApplyPenalties();
     }
 
     public static void main(String[] args) {

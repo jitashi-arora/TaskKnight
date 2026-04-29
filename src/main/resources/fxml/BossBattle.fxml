@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+  BossBattle.fxml — Epic Quest boss battle screen.
+
+  Layout:
+    TOP BAR     — nav + gold display
+    LEFT PANEL  — boss panel (name, emoji, HP bar, damage flash)
+    CENTER      — subtask checklist + add subtask
+    RIGHT PANEL — character stats
+-->
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.taskknight.controller.BossBattleController"
+            stylesheets="@../css/dark-theme.css"
+            prefWidth="1100" prefHeight="720"
+            style="-fx-background-color:#08111C;">
+
+    <!-- ── TOP BAR ──────────────────────────────────────────── -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="TaskKnight"
+                   style="-fx-text-fill:#C0A060; -fx-font-size:18px; -fx-font-weight:bold;"/>
+            <Label text="⚔  BOSS BATTLE"
+                   style="-fx-text-fill:#E05555; -fx-font-size:13px; -fx-font-weight:bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <HBox styleClass="gold-display" alignment="CENTER" spacing="6">
+                <Label text="Gold:"/>
+                <Label fx:id="goldLabel" text="0"
+                       styleClass="label-gold" style="-fx-font-size:15px;"/>
+            </HBox>
+            <Label fx:id="usernameLabel" text="Warrior"
+                   style="-fx-text-fill:#8A9BB0; -fx-font-size:13px;"/>
+            <Button text="← Retreat"
+                    styleClass="btn-secondary"
+                    onAction="#goBack"
+                    style="-fx-font-size:12px; -fx-text-fill:#E05555;"/>
+        </HBox>
+    </top>
+
+    <!-- ── LEFT SIDEBAR (nav) ───────────────────────────────── -->
+    <left>
+        <VBox styleClass="sidebar" spacing="2">
+            <Label text="MENU"
+                   style="-fx-text-fill:#4A6A8A; -fx-font-size:11px;
+                          -fx-font-weight:bold; -fx-padding:0 24px 8px 24px;"/>
+            <Button text="Dashboard"   styleClass="nav-button" onAction="#showDashboard"/>
+            <Button text="Quest Log"   styleClass="nav-button, nav-button-active" onAction="#showQuestLog"/>
+            <Button text="Tavern"      styleClass="nav-button" onAction="#showTavern"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Label text="v1.0 TaskKnight"
+                   style="-fx-text-fill:#2A4A6B; -fx-font-size:11px;
+                          -fx-padding:12px 24px 0 24px;"/>
+        </VBox>
+    </left>
+
+    <!-- ── CENTER CONTENT ───────────────────────────────────── -->
+    <center>
+        <HBox spacing="20" style="-fx-padding:20px;">
+
+            <!-- ── BOSS PANEL (left of center) ──────────────── -->
+            <VBox spacing="16" minWidth="280" maxWidth="280">
+
+                <!-- Boss card -->
+                <VBox spacing="12" alignment="CENTER"
+                      style="-fx-background-color:#1A0A0A;
+                             -fx-background-radius:14px;
+                             -fx-border-color:#7A1A1A;
+                             -fx-border-radius:14px;
+                             -fx-border-width:2px;
+                             -fx-padding:24px 20px;">
+
+                    <!-- Boss emoji + damage flash overlay -->
+                    <StackPane>
+                        <Label fx:id="bossEmojiLabel"
+                               text=""
+                               style="-fx-font-size:72px;"/>
+                        <Label fx:id="damageFlashLabel"
+                               text="-50 HP!"
+                               visible="false"
+                               style="-fx-text-fill:#FF4444;
+                                      -fx-font-size:24px;
+                                      -fx-font-weight:bold;
+                                      -fx-effect: dropshadow(gaussian, rgba(255,0,0,0.8), 10, 0, 0, 0);"/>
+                    </StackPane>
+
+                    <!-- Boss name -->
+                    <Label fx:id="bossNameLabel"
+                           text="EPIC BOSS"
+                           wrapText="true"
+                           style="-fx-text-fill:#E05555;
+                                  -fx-font-size:16px;
+                                  -fx-font-weight:bold;
+                                  -fx-text-alignment:CENTER;"
+                           maxWidth="240"/>
+
+                    <!-- Category + difficulty -->
+                    <HBox spacing="10" alignment="CENTER">
+                        <Label fx:id="questCategoryLabel"
+                               text="CATEGORY"
+                               style="-fx-background-color:#2A1A1A;
+                                      -fx-text-fill:#E05555;
+                                      -fx-font-size:10px;
+                                      -fx-padding:2px 8px;
+                                      -fx-background-radius:4px;"/>
+                        <Label fx:id="difficultyLabel"
+                               text="★★★☆☆"
+                               style="-fx-text-fill:#C0A060; -fx-font-size:13px;"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <!-- Boss HP bar -->
+                    <VBox spacing="6" maxWidth="240">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="BOSS HP"
+                                   style="-fx-text-fill:#8A9BB0; -fx-font-size:11px; -fx-font-weight:bold;"/>
+                            <Pane HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="bossHpLabel"
+                                   text="Boss HP: MAX"
+                                   style="-fx-text-fill:#E05555; -fx-font-size:11px;"/>
+                        </HBox>
+                        <ProgressBar fx:id="bossHpBar"
+                                     progress="1.0"
+                                     maxWidth="240"
+                                     prefHeight="14"
+                                     styleClass="boss-hp-bar"/>
+                    </VBox>
+
+                    <!-- Reward preview -->
+                    <Label fx:id="rewardLabel"
+                           text="Reward: +0 XP  +0 Gold"
+                           style="-fx-text-fill:#C0A060; -fx-font-size:12px;
+                                  -fx-background-color:#2A1F0A;
+                                  -fx-background-radius:6px;
+                                  -fx-padding:6px 12px;"/>
+
+                </VBox>
+
+                <!-- Character stats card -->
+                <VBox spacing="10"
+                      style="-fx-background-color:#1A2E45;
+                             -fx-background-radius:12px;
+                             -fx-border-color:#2A4A6B;
+                             -fx-border-radius:12px;
+                             -fx-border-width:1px;
+                             -fx-padding:16px;">
+
+                    <Label text="YOUR CHARACTER"
+                           style="-fx-text-fill:#4A6A8A; -fx-font-size:10px; -fx-font-weight:bold;"/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label fx:id="charNameLabel" text="Warrior"
+                               style="-fx-text-fill:#E8EAF0; -fx-font-size:14px; -fx-font-weight:bold;"/>
+                        <Label fx:id="charLevelLabel" text="Lv. 1"
+                               styleClass="level-badge"/>
+                    </HBox>
+
+                    <VBox spacing="4">
+                        <HBox alignment="CENTER_LEFT" spacing="6">
+                            <Label text="HP" style="-fx-text-fill:#8A9BB0; -fx-font-size:11px; -fx-min-width:20px;"/>
+                            <Pane HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="charHpLabel" text="100/100"
+                                   style="-fx-text-fill:#E8EAF0; -fx-font-size:11px;"/>
+                        </HBox>
+                        <ProgressBar fx:id="charHpBar" progress="1.0"
+                                     maxWidth="220" prefHeight="6"
+                                     styleClass="progress-bar, progress-bar-hp"/>
+                    </VBox>
+
+                    <VBox spacing="4">
+                        <HBox alignment="CENTER_LEFT" spacing="6">
+                            <Label text="XP" style="-fx-text-fill:#8A9BB0; -fx-font-size:11px; -fx-min-width:20px;"/>
+                            <Pane HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="charXpLabel" text="0/100"
+                                   style="-fx-text-fill:#E8EAF0; -fx-font-size:11px;"/>
+                        </HBox>
+                        <ProgressBar fx:id="charXpBar" progress="0.0"
+                                     maxWidth="220" prefHeight="6"
+                                     styleClass="progress-bar, xp-bar"/>
+                    </VBox>
+
+                </VBox>
+
+            </VBox>
+
+            <!-- ── SUBTASK / OBJECTIVE LIST ──────────────────── -->
+            <VBox spacing="16" HBox.hgrow="ALWAYS">
+
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="2">
+                        <Label text="Battle Objectives"
+                               style="-fx-text-fill:#E8EAF0; -fx-font-size:20px; -fx-font-weight:bold;"/>
+                        <Label fx:id="progressLabel"
+                               text="0 / 0 objectives complete"
+                               style="-fx-text-fill:#8A9BB0; -fx-font-size:13px;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Subtask scroll list -->
+                <ScrollPane fitToWidth="true"
+                            VBox.vgrow="ALWAYS"
+                            hbarPolicy="NEVER"
+                            style="-fx-background:transparent; -fx-background-color:transparent;">
+                    <VBox fx:id="subtaskContainer"
+                          spacing="10"
+                          style="-fx-padding:2px 4px 2px 0;">
+                        <Label fx:id="emptySubtaskLabel"
+                               text="No objectives yet — add one below to start the battle!"
+                               style="-fx-text-fill:#4A6A8A; -fx-font-size:13px; -fx-padding:20px 0;"/>
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Add subtask row -->
+                <HBox fx:id="addSubtaskRow"
+                      spacing="10" alignment="CENTER_LEFT"
+                      style="-fx-background-color:#1A2E45;
+                             -fx-background-radius:10px;
+                             -fx-border-color:#2A4A6B;
+                             -fx-border-radius:10px;
+                             -fx-border-width:1px;
+                             -fx-padding:12px 16px;">
+                    <TextField fx:id="newSubtaskField"
+                               promptText="Add a new objective..."
+                               HBox.hgrow="ALWAYS"
+                               onAction="#handleAddSubtask"/>
+                    <Button text="+ Add"
+                            styleClass="btn-primary"
+                            style="-fx-padding:8px 16px; -fx-font-size:13px;"
+                            onAction="#handleAddSubtask"/>
+                </HBox>
+
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>

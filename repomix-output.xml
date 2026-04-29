@@ -47,6 +47,7 @@ src/main/java/com/taskknight/controller/AddQuestController.java
 src/main/java/com/taskknight/controller/AuthController.java
 src/main/java/com/taskknight/controller/DashboardController.java
 src/main/java/com/taskknight/controller/LevelUpController.java
+src/main/java/com/taskknight/controller/MoodifyController.java
 src/main/java/com/taskknight/controller/QuestLogController.java
 src/main/java/com/taskknight/controller/TavernController.java
 src/main/java/com/taskknight/controller/TimerController.java
@@ -64,6 +65,7 @@ src/main/java/com/taskknight/model/Reward.java
 src/main/java/com/taskknight/model/SubTask.java
 src/main/java/com/taskknight/model/User.java
 src/main/java/com/taskknight/service/AuthService.java
+src/main/java/com/taskknight/service/MoodifyService.java
 src/main/java/com/taskknight/service/PenaltyService.java
 src/main/java/com/taskknight/service/QuestService.java
 src/main/java/com/taskknight/service/TavernService.java
@@ -74,6 +76,7 @@ src/main/resources/fxml/AddQuest.fxml
 src/main/resources/fxml/Dashboard.fxml
 src/main/resources/fxml/LevelUp.fxml
 src/main/resources/fxml/Login.fxml
+src/main/resources/fxml/Moodify.fxml
 src/main/resources/fxml/QuestLog.fxml
 src/main/resources/fxml/Register.fxml
 src/main/resources/fxml/Tavern.fxml
@@ -131,103 +134,6 @@ build/
     "repomix": "^1.12.0"
   }
 }
-</file>
-
-<file path="pom.xml">
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-         http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-
-    <groupId>com.taskknight</groupId>
-    <artifactId>taskknight</artifactId>
-    <version>1.0-SNAPSHOT</version>
-    <packaging>jar</packaging>
-
-    <properties>
-        <maven.compiler.source>24</maven.compiler.source>
-        <maven.compiler.target>24</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <javafx.version>23.0.1</javafx.version>
-    </properties>
-
-    <dependencies>
-
-        <!-- JavaFX Controls (buttons, tables, lists) -->
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-controls</artifactId>
-            <version>${javafx.version}</version>
-        </dependency>
-
-        <!-- JavaFX FXML (screen layout files) -->
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-fxml</artifactId>
-            <version>${javafx.version}</version>
-        </dependency>
-
-        <!-- JavaFX Graphics (rendering engine) -->
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>${javafx.version}</version>
-        </dependency>
-
-        <!-- SQLite database driver -->
-        <dependency>
-            <groupId>org.xerial</groupId>
-            <artifactId>sqlite-jdbc</artifactId>
-            <version>3.45.1.0</version>
-        </dependency>
-
-        <!-- BCrypt for secure password hashing -->
-        <dependency>
-            <groupId>org.mindrot</groupId>
-            <artifactId>jbcrypt</artifactId>
-            <version>0.4</version>
-        </dependency>
-
-        <!-- JUnit 5 for testing -->
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>5.10.2</version>
-            <scope>test</scope>
-        </dependency>
-
-    </dependencies>
-
-    <build>
-        <plugins>
-
-            <!-- Enforce Java 24 compilation -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
-                <configuration>
-                    <source>24</source>
-                    <target>24</target>
-                </configuration>
-            </plugin>
-
-            <!-- JavaFX runner — use: mvn javafx:run -->
-            <plugin>
-                <groupId>org.openjfx</groupId>
-                <artifactId>javafx-maven-plugin</artifactId>
-                <version>0.0.8</version>
-                <configuration>
-                    <mainClass>com.taskknight.Main</mainClass>
-                </configuration>
-            </plugin>
-
-        </plugins>
-    </build>
-
-</project>
 </file>
 
 <file path="src/main/java/com/taskknight/controller/AddQuestController.java">
@@ -934,6 +840,58 @@ public class LevelUpController implements Initializable {
 }
 </file>
 
+<file path="src/main/java/com/taskknight/controller/MoodifyController.java">
+package com.taskknight.controller;
+
+import com.taskknight.service.MoodifyService;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.stage.Stage;
+
+public class MoodifyController {
+
+    @FXML private Label statusLabel;
+    private final MoodifyService musicService = MoodifyService.getInstance();
+
+    @FXML
+    private void playChill() {
+        musicService.playMood("CHILL");
+        statusLabel.setText("Now playing: Chill Vibes 🌊");
+    }
+
+    @FXML
+    private void playHappy() {
+        musicService.playMood("HAPPY");
+        statusLabel.setText("Now playing: Happy Beats ✨");
+    }
+
+    @FXML
+    private void playRelax() {
+        musicService.playMood("RELAX");
+        statusLabel.setText("Now playing: Deep Relax 🧘");
+    }
+
+    @FXML
+    private void playMotivational() {
+        musicService.playMood("MOTIVATIONAL");
+        statusLabel.setText("Now playing: Focus Fire 🔥");
+    }
+
+    @FXML
+    private void handlePause() {
+        musicService.togglePause();
+        statusLabel.setText("Music Paused/Resumed");
+    }
+
+    @FXML
+    private void handleClose() {
+        musicService.stopMusic();
+        Stage stage = (Stage) statusLabel.getScene().getWindow();
+        stage.close();
+    }
+}
+</file>
+
 <file path="src/main/java/com/taskknight/controller/QuestLogController.java">
 package com.taskknight.controller;
 
@@ -1455,109 +1413,6 @@ public class TavernController implements Initializable {
                     goldLabel.getScene().getWindow();
             stage.setScene(scene);
         } catch (IOException e) { e.printStackTrace(); }
-    }
-}
-</file>
-
-<file path="src/main/java/com/taskknight/controller/TimerController.java">
-package com.taskknight.controller;
-
-import com.taskknight.timer.TimerService;
-import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
-import javafx.scene.control.Label;
-import javafx.scene.control.ProgressBar;
-import javafx.stage.Stage;
-
-import java.net.URL;
-import java.util.ResourceBundle;
-
-/**
- * TimerController — drives the floating Pomodoro timer.
- *
- * The timer runs on a background thread (TimerService).
- * This controller binds UI elements to observable properties
- * so they update automatically without blocking the UI thread.
- */
-public class TimerController implements Initializable {
-
-    @FXML private Label       timeLabel;
-    @FXML private Label       stateLabel;
-    @FXML private Label       pomodoroCountLabel;
-    @FXML private ProgressBar timerProgress;
-
-    // Single shared instance so timer survives
-    // screen navigation
-    private static final TimerService timerService =
-            new TimerService();
-
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-
-        // Bind labels directly to timer properties
-        timeLabel.textProperty().bind(
-                timerService.timeDisplayProperty());
-        stateLabel.textProperty().bind(
-                timerService.stateDisplayProperty());
-
-        // Bind pomodoro count label
-        timerService.pomodoroCountProperty().addListener(
-                (obs, old, val) ->
-                        pomodoroCountLabel.setText(
-                                "Pomodoros: " + val.intValue()));
-
-        // Bind progress bar to seconds remaining
-        timerService.secondsLeftProperty().addListener(
-                (obs, old, val) -> {
-                    int total = stateLabel.getText()
-                            .contains("Break")
-                            ? TimerService.BREAK_SECONDS
-                            : TimerService.FOCUS_SECONDS;
-                    timerProgress.setProgress(
-                            val.doubleValue() / total);
-                });
-
-        // Callbacks for when each cycle finishes
-        timerService.setOnFocusComplete(() -> {
-            stateLabel.setText("Break Time!");
-            System.out.println("[Timer] Focus done. Break!");
-        });
-
-        timerService.setOnBreakComplete(() -> {
-            stateLabel.setText("Ready");
-            System.out.println("[Timer] Break done. Ready!");
-        });
-    }
-
-    @FXML
-    private void handleStart() {
-        TimerService.TimerState state =
-                timerService.getState();
-        if (state == TimerService.TimerState.IDLE) {
-            timerService.start();
-            stateLabel.setText("Focus!");
-        } else if (state ==
-                TimerService.TimerState.PAUSED) {
-            timerService.resume();
-            stateLabel.setText("Focus!");
-        }
-    }
-
-    @FXML
-    private void handlePause() {
-        timerService.pause();
-    }
-
-    @FXML
-    private void handleReset() {
-        timerService.reset();
-    }
-
-    @FXML
-    private void handleClose() {
-        Stage stage = (Stage)
-                timeLabel.getScene().getWindow();
-        stage.close();
     }
 }
 </file>
@@ -3248,6 +3103,83 @@ public class AuthService {
 }
 </file>
 
+<file path="src/main/java/com/taskknight/service/MoodifyService.java">
+package com.taskknight.service;
+
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
+
+public class MoodifyService {
+
+    private static MoodifyService instance;
+    private MediaPlayer mediaPlayer;
+    private final Random random = new Random();
+    private final Map<String, String[]> playlists = new HashMap<>();
+
+    private MoodifyService() {
+        playlists.put("CHILL", new String[]{
+                "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+                "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"
+        });
+        playlists.put("HAPPY", new String[]{
+                "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+                "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3"
+        });
+        playlists.put("RELAX", new String[]{
+                "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+                "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3"
+        });
+        playlists.put("MOTIVATIONAL", new String[]{
+                "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+                "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3"
+        });
+    }
+
+    public static MoodifyService getInstance() {
+        if (instance == null) {
+            instance = new MoodifyService();
+        }
+        return instance;
+    }
+
+    public void playMood(String mood) {
+        stopMusic();
+        String[] songs = playlists.get(mood.toUpperCase());
+        if (songs == null) return;
+
+        String songUrl = songs[random.nextInt(songs.length)];
+        try {
+            Media hit = new Media(songUrl);
+            mediaPlayer = new MediaPlayer(hit);
+            mediaPlayer.play();
+        } catch (Exception e) {
+            System.err.println("Moodify Audio Error: " + e.getMessage());
+        }
+    }
+
+    public void stopMusic() {
+        if (mediaPlayer != null) {
+            mediaPlayer.stop();
+            mediaPlayer.dispose();
+            mediaPlayer = null;
+        }
+    }
+
+    public void togglePause() {
+        if (mediaPlayer != null) {
+            if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING) {
+                mediaPlayer.pause();
+            } else {
+                mediaPlayer.play();
+            }
+        }
+    }
+}
+</file>
+
 <file path="src/main/java/com/taskknight/service/PenaltyService.java">
 package com.taskknight.service;
 
@@ -3693,211 +3625,6 @@ public class TavernService {
                 : new TavernResult(false,
                 "Could not remove reward.");
     }
-}
-</file>
-
-<file path="src/main/java/com/taskknight/timer/TimerService.java">
-package com.taskknight.timer;
-
-import javafx.application.Platform;
-import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleIntegerProperty;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
-
-/**
- * TimerService — Pomodoro timer running on a background thread.
- *
- * Cycle:
- *   25 min FOCUS → 5 min BREAK → repeat
- *
- * Uses JavaFX properties so the UI can bind directly.
- * All UI updates go through Platform.runLater() to stay
- * on the JavaFX Application Thread.
- */
-public class TimerService {
-
-    public enum TimerState {
-        IDLE, FOCUS, BREAK, PAUSED
-    }
-
-    // ── Constants ─────────────────────────────────────────────
-    public static final int FOCUS_SECONDS = 25 * 60;
-    public static final int BREAK_SECONDS = 5  * 60;
-
-    // ── Observable properties (bound to UI labels) ────────────
-    private final StringProperty  timeDisplay  =
-            new SimpleStringProperty("25:00");
-    private final StringProperty  stateDisplay =
-            new SimpleStringProperty("Ready");
-    private final IntegerProperty secondsLeft  =
-            new SimpleIntegerProperty(FOCUS_SECONDS);
-    private final IntegerProperty pomodoroCount =
-            new SimpleIntegerProperty(0);
-
-    private TimerState state     = TimerState.IDLE;
-    private Thread     timerThread;
-    private volatile boolean running = false;
-
-    // ── Callbacks ─────────────────────────────────────────────
-    private Runnable onFocusComplete;
-    private Runnable onBreakComplete;
-
-    // ─────────────────────────────────────────────────────────
-    //  PUBLIC API
-    // ─────────────────────────────────────────────────────────
-
-    public void start() {
-        if (state == TimerState.IDLE
-                || state == TimerState.PAUSED) {
-            state = TimerState.FOCUS;
-            running = true;
-            startThread();
-        }
-    }
-
-    public void pause() {
-        if (state == TimerState.FOCUS
-                || state == TimerState.BREAK) {
-            state = TimerState.PAUSED;
-            running = false;
-            updateStateDisplay("Paused");
-        }
-    }
-
-    public void resume() {
-        if (state == TimerState.PAUSED) {
-            state = TimerState.FOCUS;
-            running = true;
-            startThread();
-        }
-    }
-
-    public void reset() {
-        running = false;
-        state = TimerState.IDLE;
-        Platform.runLater(() -> {
-            secondsLeft.set(FOCUS_SECONDS);
-            timeDisplay.set("25:00");
-            stateDisplay.set("Ready");
-        });
-    }
-
-    public void skipToBreak() {
-        running = false;
-        state = TimerState.BREAK;
-        Platform.runLater(() ->
-                secondsLeft.set(BREAK_SECONDS));
-        running = true;
-        startThread();
-        updateStateDisplay("Break");
-    }
-
-    // ─────────────────────────────────────────────────────────
-    //  BACKGROUND THREAD
-    // ─────────────────────────────────────────────────────────
-
-    private void startThread() {
-        // Stop old thread if running
-        if (timerThread != null
-                && timerThread.isAlive()) {
-            timerThread.interrupt();
-        }
-
-        timerThread = new Thread(() -> {
-            while (running
-                    && secondsLeft.get() > 0) {
-                try {
-                    Thread.sleep(1000);
-                } catch (InterruptedException e) {
-                    return;
-                }
-
-                if (!running) return;
-
-                int newVal = secondsLeft.get() - 1;
-
-                // Update UI on JavaFX thread
-                Platform.runLater(() -> {
-                    secondsLeft.set(newVal);
-                    timeDisplay.set(formatTime(newVal));
-                });
-            }
-
-            // Timer finished
-            if (running) {
-                Platform.runLater(this::onTimerComplete);
-            }
-        });
-
-        // Daemon = thread dies when app closes
-        timerThread.setDaemon(true);
-        timerThread.setName("TaskKnight-Timer");
-        timerThread.start();
-    }
-
-    private void onTimerComplete() {
-        if (state == TimerState.FOCUS) {
-            pomodoroCount.set(pomodoroCount.get() + 1);
-            System.out.println("[Timer] Pomodoro #"
-                    + pomodoroCount.get() + " complete!");
-
-            state = TimerState.BREAK;
-            secondsLeft.set(BREAK_SECONDS);
-            timeDisplay.set("05:00");
-            stateDisplay.set("Break Time!");
-
-            if (onFocusComplete != null)
-                onFocusComplete.run();
-
-            running = true;
-            startThread();
-
-        } else if (state == TimerState.BREAK) {
-            state = TimerState.IDLE;
-            secondsLeft.set(FOCUS_SECONDS);
-            timeDisplay.set("25:00");
-            stateDisplay.set("Ready");
-
-            if (onBreakComplete != null)
-                onBreakComplete.run();
-        }
-    }
-
-    // ─────────────────────────────────────────────────────────
-    //  HELPERS
-    // ─────────────────────────────────────────────────────────
-
-    private String formatTime(int totalSeconds) {
-        int mins = totalSeconds / 60;
-        int secs = totalSeconds % 60;
-        return String.format("%02d:%02d", mins, secs);
-    }
-
-    private void updateStateDisplay(String text) {
-        Platform.runLater(() -> stateDisplay.set(text));
-    }
-
-    // ─────────────────────────────────────────────────────────
-    //  GETTERS — Observable Properties
-    // ─────────────────────────────────────────────────────────
-
-    public StringProperty  timeDisplayProperty()  {
-        return timeDisplay; }
-    public StringProperty  stateDisplayProperty() {
-        return stateDisplay; }
-    public IntegerProperty secondsLeftProperty()  {
-        return secondsLeft; }
-    public IntegerProperty pomodoroCountProperty(){
-        return pomodoroCount; }
-    public TimerState      getState()             {
-        return state; }
-
-    // ── Callbacks ─────────────────────────────────────────────
-    public void setOnFocusComplete(Runnable r) {
-        this.onFocusComplete = r; }
-    public void setOnBreakComplete(Runnable r) {
-        this.onBreakComplete = r; }
 }
 </file>
 
@@ -4845,6 +4572,41 @@ public class SessionManager {
 </StackPane>
 </file>
 
+<file path="src/main/resources/fxml/Moodify.fxml">
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.taskknight.controller.MoodifyController"
+      stylesheets="@../css/dark-theme.css"
+      alignment="CENTER"
+      spacing="20"
+      prefWidth="350" prefHeight="320"
+      style="-fx-background-color:#111E2E; -fx-border-color:#C0A060; -fx-border-width:2px; -fx-border-radius:15px; -fx-background-radius:15px; -fx-padding:25px;">
+
+    <VBox alignment="CENTER" spacing="5">
+        <Label text="MOODIFY" style="-fx-text-fill:#C0A060; -fx-font-size:22px; -fx-font-weight:bold;"/>
+        <Label text="Select your break vibe" styleClass="label-muted"/>
+    </VBox>
+
+    <GridPane hgap="10" vgap="10" alignment="CENTER">
+        <Button text="🌊 Chill" onAction="#playChill" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-min-width:120px; -fx-background-color:#1A2E45; -fx-text-fill:#79C0FF;"/>
+        <Button text="✨ Happy" onAction="#playHappy" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-min-width:120px; -fx-background-color:#1A2E45; -fx-text-fill:#FFD700;"/>
+        <Button text="🧘 Relax" onAction="#playRelax" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-min-width:120px; -fx-background-color:#1A2E45; -fx-text-fill:#4CAF82;"/>
+        <Button text="🔥 Work" onAction="#playMotivational" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-min-width:120px; -fx-background-color:#1A2E45; -fx-text-fill:#FF7B72;"/>
+    </GridPane>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="⏸" onAction="#handlePause" style="-fx-background-radius:50px; -fx-min-width:45px; -fx-min-height:45px; -fx-background-color:#C0A060;"/>
+        <Button text="Stop &amp; Close" onAction="#handleClose" styleClass="btn-secondary" style="-fx-text-fill:#E05555; -fx-border-color:#E05555;"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" text="Music is silent" styleClass="label-muted" style="-fx-font-size:11px;"/>
+</VBox>
+</file>
+
 <file path="src/main/resources/fxml/QuestLog.fxml">
 <?xml version="1.0" encoding="UTF-8"?>
 
@@ -5304,6 +5066,421 @@ public class SessionManager {
             onAction="#handleClose"/>
 
 </VBox>
+</file>
+
+<file path="pom.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.taskknight</groupId>
+    <artifactId>taskknight</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.source>24</maven.compiler.source>
+        <maven.compiler.target>24</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <javafx.version>23.0.1</javafx.version>
+    </properties>
+
+    <dependencies>
+<!-- JavaFX Media (Required for playing music/audio) -->
+<dependency>
+    <groupId>org.openjfx</groupId>
+    <artifactId>javafx-media</artifactId>
+    <version>${javafx.version}</version>
+</dependency>
+        <!-- JavaFX Controls (buttons, tables, lists) -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- JavaFX FXML (screen layout files) -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- JavaFX Graphics (rendering engine) -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- SQLite database driver -->
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>3.45.1.0</version>
+        </dependency>
+
+        <!-- BCrypt for secure password hashing -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
+
+        <!-- JUnit 5 for testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- Enforce Java 24 compilation -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>24</source>
+                    <target>24</target>
+                </configuration>
+            </plugin>
+
+            <!-- JavaFX runner — use: mvn javafx:run -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>com.taskknight.Main</mainClass>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
+</file>
+
+<file path="src/main/java/com/taskknight/controller/TimerController.java">
+package com.taskknight.controller;
+
+import com.taskknight.timer.TimerService;
+import com.taskknight.service.MoodifyService;
+import javafx.application.Platform;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+/**
+ * TimerController — drives the floating Pomodoro timer.
+ * Automatically triggers Moodify when the focus session ends.
+ */
+public class TimerController implements Initializable {
+
+    @FXML private Label       timeLabel;
+    @FXML private Label       stateLabel;
+    @FXML private Label       pomodoroCountLabel;
+    @FXML private ProgressBar timerProgress;
+
+    private static final TimerService timerService = new TimerService();
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // Bind labels directly to timer properties
+        // NOTE: Once bound, we cannot use stateLabel.setText() manually.
+        timeLabel.textProperty().bind(timerService.timeDisplayProperty());
+        stateLabel.textProperty().bind(timerService.stateDisplayProperty());
+
+        timerService.pomodoroCountProperty().addListener((obs, old, val) ->
+                pomodoroCountLabel.setText("Pomodoros: " + val.intValue()));
+
+        timerService.secondsLeftProperty().addListener((obs, old, val) -> {
+            int total = stateLabel.getText().contains("Break")
+                    ? TimerService.BREAK_SECONDS
+                    : TimerService.FOCUS_SECONDS;
+            timerProgress.setProgress(val.doubleValue() / total);
+        });
+
+        // Callbacks for when each cycle finishes
+        timerService.setOnFocusComplete(() -> {
+            Platform.runLater(() -> {
+                // We don't call stateLabel.setText here because it is bound
+                // and the TimerService updates it automatically.
+                openMoodifyWindow();
+            });
+        });
+
+        timerService.setOnBreakComplete(() -> {
+            Platform.runLater(() -> {
+                // We don't call stateLabel.setText here because it is bound.
+                MoodifyService.getInstance().stopMusic();
+            });
+        });
+    }
+
+    private void openMoodifyWindow() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Moodify.fxml"));
+            Stage stage = new Stage();
+            stage.setScene(new Scene(loader.load()));
+            stage.setTitle("Moodify - Break Vibes");
+            stage.setAlwaysOnTop(true);
+            stage.setResizable(false);
+            stage.show();
+        } catch (IOException e) {
+            System.err.println("[Timer] Could not open Moodify window: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleStart() {
+        TimerService.TimerState state = timerService.getState();
+        if (state == TimerService.TimerState.IDLE) {
+            timerService.start();
+        } else if (state == TimerService.TimerState.PAUSED) {
+            timerService.resume();
+        }
+    }
+
+    @FXML
+    private void handlePause() {
+        timerService.pause();
+    }
+
+    @FXML
+    private void handleReset() {
+        timerService.reset();
+    }
+
+    @FXML
+    private void handleClose() {
+        Stage stage = (Stage) timeLabel.getScene().getWindow();
+        stage.close();
+    }
+}
+</file>
+
+<file path="src/main/java/com/taskknight/timer/TimerService.java">
+package com.taskknight.timer;
+
+import javafx.application.Platform;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+
+/**
+ * TimerService — Pomodoro timer running on a background thread.
+ *
+ * Cycle:
+ *   25 min FOCUS → 5 min BREAK → repeat
+ *
+ * Uses JavaFX properties so the UI can bind directly.
+ * All UI updates go through Platform.runLater() to stay
+ * on the JavaFX Application Thread.
+ */
+public class TimerService {
+
+    public enum TimerState {
+        IDLE, FOCUS, BREAK, PAUSED
+    }
+
+    // ── Constants ─────────────────────────────────────────────
+    public static final int FOCUS_SECONDS = 10;
+    public static final int BREAK_SECONDS = 5  * 60;
+
+    // ── Observable properties (bound to UI labels) ────────────
+    private final StringProperty  timeDisplay  =
+            new SimpleStringProperty("25:00");
+    private final StringProperty  stateDisplay =
+            new SimpleStringProperty("Ready");
+    private final IntegerProperty secondsLeft  =
+            new SimpleIntegerProperty(FOCUS_SECONDS);
+    private final IntegerProperty pomodoroCount =
+            new SimpleIntegerProperty(0);
+
+    private TimerState state     = TimerState.IDLE;
+    private Thread     timerThread;
+    private volatile boolean running = false;
+
+    // ── Callbacks ─────────────────────────────────────────────
+    private Runnable onFocusComplete;
+    private Runnable onBreakComplete;
+
+    // ─────────────────────────────────────────────────────────
+    //  PUBLIC API
+    // ─────────────────────────────────────────────────────────
+
+    public void start() {
+        if (state == TimerState.IDLE
+                || state == TimerState.PAUSED) {
+            state = TimerState.FOCUS;
+            running = true;
+            startThread();
+        }
+    }
+
+    public void pause() {
+        if (state == TimerState.FOCUS
+                || state == TimerState.BREAK) {
+            state = TimerState.PAUSED;
+            running = false;
+            updateStateDisplay("Paused");
+        }
+    }
+
+    public void resume() {
+        if (state == TimerState.PAUSED) {
+            state = TimerState.FOCUS;
+            running = true;
+            startThread();
+        }
+    }
+
+    public void reset() {
+        running = false;
+        state = TimerState.IDLE;
+        Platform.runLater(() -> {
+            secondsLeft.set(FOCUS_SECONDS);
+            timeDisplay.set("25:00");
+            stateDisplay.set("Ready");
+        });
+    }
+
+    public void skipToBreak() {
+        running = false;
+        state = TimerState.BREAK;
+        Platform.runLater(() ->
+                secondsLeft.set(BREAK_SECONDS));
+        running = true;
+        startThread();
+        updateStateDisplay("Break");
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  BACKGROUND THREAD
+    // ─────────────────────────────────────────────────────────
+
+    private void startThread() {
+        // Stop old thread if running
+        if (timerThread != null
+                && timerThread.isAlive()) {
+            timerThread.interrupt();
+        }
+
+        timerThread = new Thread(() -> {
+            while (running
+                    && secondsLeft.get() > 0) {
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    return;
+                }
+
+                if (!running) return;
+
+                int newVal = secondsLeft.get() - 1;
+
+                // Update UI on JavaFX thread
+                Platform.runLater(() -> {
+                    secondsLeft.set(newVal);
+                    timeDisplay.set(formatTime(newVal));
+                });
+            }
+
+            // Timer finished
+            if (running) {
+                Platform.runLater(this::onTimerComplete);
+            }
+        });
+
+        // Daemon = thread dies when app closes
+        timerThread.setDaemon(true);
+        timerThread.setName("TaskKnight-Timer");
+        timerThread.start();
+    }
+
+    private void onTimerComplete() {
+        if (state == TimerState.FOCUS) {
+            pomodoroCount.set(pomodoroCount.get() + 1);
+            System.out.println("[Timer] Pomodoro #"
+                    + pomodoroCount.get() + " complete!");
+
+            state = TimerState.BREAK;
+            secondsLeft.set(BREAK_SECONDS);
+            timeDisplay.set("05:00");
+            stateDisplay.set("Break Time!");
+
+            if (onFocusComplete != null)
+                onFocusComplete.run();
+
+            running = true;
+            startThread();
+
+        } else if (state == TimerState.BREAK) {
+            state = TimerState.IDLE;
+            secondsLeft.set(FOCUS_SECONDS);
+            timeDisplay.set("25:00");
+            stateDisplay.set("Ready");
+
+            if (onBreakComplete != null)
+                onBreakComplete.run();
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  HELPERS
+    // ─────────────────────────────────────────────────────────
+
+    private String formatTime(int totalSeconds) {
+        int mins = totalSeconds / 60;
+        int secs = totalSeconds % 60;
+        return String.format("%02d:%02d", mins, secs);
+    }
+
+    private void updateStateDisplay(String text) {
+        Platform.runLater(() -> stateDisplay.set(text));
+    }
+
+    // ─────────────────────────────────────────────────────────
+    //  GETTERS — Observable Properties
+    // ─────────────────────────────────────────────────────────
+
+    public StringProperty  timeDisplayProperty()  {
+        return timeDisplay; }
+    public StringProperty  stateDisplayProperty() {
+        return stateDisplay; }
+    public IntegerProperty secondsLeftProperty()  {
+        return secondsLeft; }
+    public IntegerProperty pomodoroCountProperty(){
+        return pomodoroCount; }
+    public TimerState      getState()             {
+        return state; }
+
+    // ── Callbacks ─────────────────────────────────────────────
+    public void setOnFocusComplete(Runnable r) {
+        this.onFocusComplete = r; }
+    public void setOnBreakComplete(Runnable r) {
+        this.onBreakComplete = r; }
+}
 </file>
 
 </files>

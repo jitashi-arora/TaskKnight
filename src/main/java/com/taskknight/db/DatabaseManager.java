@@ -106,17 +106,19 @@ public class DatabaseManager {
     private void createTables() throws SQLException {
         try (Statement stmt = connection.createStatement()) {
 
-            // ── 1. USERS ──────────────────────────────────────
+// Update the users table section in DatabaseManager.java
             stmt.execute("""
-                CREATE TABLE IF NOT EXISTS users (
-                    id            INTEGER PRIMARY KEY AUTOINCREMENT,
-                    username      TEXT    NOT NULL UNIQUE,
-                    password_hash TEXT    NOT NULL,
-                    salt          TEXT    NOT NULL,
-                    created_at    TEXT    DEFAULT (datetime('now'))
-                );
-            """);
-
+    CREATE TABLE IF NOT EXISTS users (
+        id              INTEGER PRIMARY KEY AUTOINCREMENT,
+        username        TEXT    NOT NULL UNIQUE,
+        password_hash   TEXT    NOT NULL,
+        salt            TEXT    NOT NULL,
+        created_at      TEXT    DEFAULT (datetime('now')),
+        current_streak  INTEGER DEFAULT 0,
+        last_login_date TEXT,
+        avatar_path     TEXT              -- <--- ADD THIS LINE
+    );
+""");
             // ── 2. CHARACTERS ─────────────────────────────────
             stmt.execute("""
                 CREATE TABLE IF NOT EXISTS characters (
@@ -209,6 +211,18 @@ public class DatabaseManager {
                     FOREIGN KEY (user_id) REFERENCES users(id)
                 );
             """);
+
+            // ── 8. ACHIEVEMENTS ──────────────────────────────
+            stmt.execute("""
+    CREATE TABLE IF NOT EXISTS achievements (
+        id              INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id         INTEGER NOT NULL,
+        achievement_key TEXT    NOT NULL,
+        earned_at       TEXT    DEFAULT (datetime('now')),
+        UNIQUE(user_id, achievement_key),
+        FOREIGN KEY (user_id) REFERENCES users(id)
+    );
+""");
         }
     }
 

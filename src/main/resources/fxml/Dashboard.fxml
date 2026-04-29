@@ -2,6 +2,8 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.Circle?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
@@ -12,6 +14,13 @@
 
     <top>
         <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <!-- Streak Display -->
+            <HBox styleClass="streak-display" alignment="CENTER" spacing="6">
+                <Label text="🔥" style="-fx-font-size: 18px;"/>
+                <Label fx:id="streakLabel" text="0"
+                       style="-fx-font-weight: bold; -fx-text-fill: #FF4500; -fx-font-size: 15px;"/>
+                <Label text="DAYS" style="-fx-text-fill: #FF4500; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+            </HBox>
             <Label text="TaskKnight"
                    style="-fx-text-fill:#C0A060;
                           -fx-font-size:18px;
@@ -72,12 +81,16 @@
                     <VBox styleClass="avatar-panel"
                           spacing="12" alignment="CENTER">
 
-                        <StackPane styleClass="avatar-circle">
-                            <Label fx:id="avatarLabel"
-                                   text="K"
-                                   style="-fx-font-size:52px;
-              -fx-font-weight:bold;
-              -fx-text-fill:#C0A060;"/>
+                        <StackPane fx:id="avatarContainer" styleClass="avatar-circle" onMouseClicked="#handleAvatarUpload" style="-fx-cursor: hand;">
+                            <!-- Default Emoji Label (Shown if no photo) -->
+                            <Label fx:id="avatarLabel" text="⚔" styleClass="avatar-emoji"/>
+
+                            <!-- Hero Portrait Image (Hidden by default) -->
+                            <ImageView fx:id="avatarImage" fitWidth="110" fitHeight="110" preserveRatio="true">
+                                <clip>
+                                    <javafx.scene.shape.Circle centerX="55" centerY="55" radius="55"/>
+                                </clip>
+                            </ImageView>
                         </StackPane>
 
                         <VBox alignment="CENTER" spacing="4">
@@ -180,7 +193,14 @@
                                        -fx-padding:8px 16px;"
                                 onAction="#showAddQuest"/>
                     </HBox>
-
+                    <VBox spacing="8" alignment="CENTER" style="-fx-padding: 15 0 0 0;">
+                        <Label text="ACHIEVEMENTS"
+                               style="-fx-text-fill:#4A6A8A; -fx-font-size:10px; -fx-font-weight:bold;"/>
+                        <FlowPane fx:id="achievementPane"
+                                  hgap="10" vgap="10"
+                                  alignment="CENTER"
+                                  prefWrapLength="200"/>
+                    </VBox>
                     <VBox fx:id="questListContainer" spacing="10">
                         <Label fx:id="emptyQuestLabel"
                                text="No active quests. Add one to begin!"

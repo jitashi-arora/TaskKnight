@@ -15,12 +15,13 @@ import java.util.List;
  */
 public class QuestService {
 
-    private final QuestDAO       questDAO;
-    private final CharacterDAO   characterDAO;
-    private final ActivityLogDAO activityLog;
+    private final QuestDAO           questDAO;
+    private final CharacterDAO       characterDAO;
+    private final ActivityLogDAO     activityLog;
+    private final AchievementService achievementService = new AchievementService(); // MOVED INSIDE
 
     public QuestService() {
-        this.questDAO    = new QuestDAO();
+        this.questDAO     = new QuestDAO();
         this.characterDAO = new CharacterDAO();
         this.activityLog  = new ActivityLogDAO();
     }
@@ -34,7 +35,6 @@ public class QuestService {
             int xpGained,
             int goldGained
     ) {
-        // Convenience constructor for failures
         public QuestResult(boolean success, String message) {
             this(success, message, false, 0, 0, 0);
         }
@@ -45,13 +45,10 @@ public class QuestService {
     // ─────────────────────────────────────────────────────────
 
     public QuestResult createQuest(Quest quest) {
-        if (quest.getTitle() == null
-                || quest.getTitle().isBlank())
-            return new QuestResult(false,
-                    "Quest title cannot be empty.");
+        if (quest.getTitle() == null || quest.getTitle().isBlank())
+            return new QuestResult(false, "Quest title cannot be empty.");
 
-        if (quest.getDifficulty() < 1
-                || quest.getDifficulty() > 5)
+        if (quest.getDifficulty() < 1 || quest.getDifficulty() > 5)
             quest.setDifficulty(1);
 
         quest.setXpReward(50 * quest.getDifficulty());
@@ -59,18 +56,12 @@ public class QuestService {
 
         int id = questDAO.insert(quest);
         if (id == -1)
-            return new QuestResult(false,
-                    "Failed to save quest.");
+            return new QuestResult(false, "Failed to save quest.");
 
-        int userId = SessionManager.getInstance()
-                .getCurrentUser().getId();
-        activityLog.log(userId, "QUEST_CREATED",
-                "Created: " + quest.getTitle());
+        int userId = SessionManager.getInstance().getCurrentUser().getId();
+        activityLog.log(userId, "QUEST_CREATED", "Created: " + quest.getTitle());
 
-        System.out.println("[Quest] Created: "
-                + quest.getTitle());
-        return new QuestResult(true,
-                "Quest created: " + quest.getTitle());
+        return new QuestResult(true, "Quest created: " + quest.getTitle());
     }
 
     // ─────────────────────────────────────────────────────────
@@ -78,13 +69,11 @@ public class QuestService {
     // ─────────────────────────────────────────────────────────
 
     public QuestResult completeQuest(int questId) {
-        CharacterStats stats =
-                SessionManager.getInstance().getCurrentCharacter();
+        CharacterStats stats = SessionManager.getInstance().getCurrentCharacter();
         if (stats == null)
             return new QuestResult(false, "No active session.");
 
-        List<Quest> active =
-                questDAO.findActiveByUserId(stats.getUserId());
+        List<Quest> active = questDAO.findActiveByUserId(stats.getUserId());
         Quest quest = active.stream()
                 .filter(q -> q.getId() == questId)
                 .findFirst().orElse(null);
@@ -96,62 +85,49 @@ public class QuestService {
 
         int xpGained   = quest.getEffectiveXP();
         int goldGained = quest.getEffectiveGold();
-        int prevLevel  = stats.getLevel();
 
         stats.setCurrentXP(stats.getCurrentXP() + xpGained);
         stats.setGold(stats.getGold() + goldGained);
 
-        applyStatBonus(stats, quest.getCategory(),
-                quest.getDifficulty());
+        applyStatBonus(stats, quest.getCategory(), quest.getDifficulty());
 
         // Level up loop
         boolean leveledUp = false;
         while (stats.getCurrentXP() >= stats.getXpToNext()) {
-            stats.setCurrentXP(
-                    stats.getCurrentXP() - stats.getXpToNext());
+            stats.setCurrentXP(stats.getCurrentXP() - stats.getXpToNext());
             stats.setLevel(stats.getLevel() + 1);
-            stats.setXpToNext(
-                    (int)(stats.getXpToNext() * 1.2));
+            stats.setXpToNext((int)(stats.getXpToNext() * 1.2));
             stats.setHp(stats.getMaxHp());
             leveledUp = true;
 
-            activityLog.log(stats.getUserId(), "LEVEL_UP",
-                    "Reached level " + stats.getLevel());
-            System.out.println("[Quest] LEVEL UP -> "
-                    + stats.getLevel());
+            activityLog.log(stats.getUserId(), "LEVEL_UP", "Reached level " + stats.getLevel());
         }
 
         stats.refreshAvatarState();
         characterDAO.update(stats);
 
-        // Log the quest completion
+        // Log completion
         activityLog.log(stats.getUserId(), "QUEST_COMPLETE",
-                quest.getTitle() + " | XP: " + xpGained
-                        + " | Gold: " + goldGained);
+                quest.getTitle() + " | XP: " + xpGained + " | Gold: " + goldGained);
 
-        String msg = "+" + xpGained + " XP  +"
-                + goldGained + " Gold";
-        if (leveledUp) msg += "  LEVEL UP! -> "
-                + stats.getLevel();
+        // ── ACHIEVEMENTS TRIGGER ─────────────────────────────
+        List<Quest> allUserQuests = questDAO.findAllByUserId(stats.getUserId());
+        achievementService.checkMilestones(stats.getUserId(), stats, allUserQuests);
 
-        return new QuestResult(true, msg, leveledUp,
-                stats.getLevel(), xpGained, goldGained);
+        String msg = "+" + xpGained + " XP  +" + goldGained + " Gold";
+        if (leveledUp) msg += "  LEVEL UP! -> " + stats.getLevel();
+
+        return new QuestResult(true, msg, leveledUp, stats.getLevel(), xpGained, goldGained);
     }
 
     // ─────────────────────────────────────────────────────────
-    //  DELETE QUEST
+    //  OTHER METHODS
     // ─────────────────────────────────────────────────────────
 
     public QuestResult deleteQuest(int questId) {
         boolean ok = questDAO.delete(questId);
-        return ok
-                ? new QuestResult(true, "Quest removed.")
-                : new QuestResult(false, "Could not remove quest.");
+        return ok ? new QuestResult(true, "Quest removed.") : new QuestResult(false, "Could not remove quest.");
     }
-
-    // ─────────────────────────────────────────────────────────
-    //  GET QUESTS
-    // ─────────────────────────────────────────────────────────
 
     public List<Quest> getActiveQuests(int userId) {
         return questDAO.findActiveByUserId(userId);
@@ -161,43 +137,24 @@ public class QuestService {
         return questDAO.findAllByUserId(userId);
     }
 
-    // ─────────────────────────────────────────────────────────
-    //  DAILY RESET
-    // ─────────────────────────────────────────────────────────
-
     public void processDailyResets(int userId) {
         var dailies = questDAO.findDailyByUserId(userId);
         var now = java.time.LocalDateTime.now();
         for (Quest q : dailies) {
-            if (q.getStatus() == Quest.QuestStatus.COMPLETED
-                    && q.getCompletedAt() != null
-                    && q.getCompletedAt().plusHours(24)
-                    .isBefore(now)) {
+            if (q.getStatus() == Quest.QuestStatus.COMPLETED && q.getCompletedAt() != null
+                    && q.getCompletedAt().plusHours(24).isBefore(now)) {
                 questDAO.resetDaily(q.getId());
-                System.out.println("[Quest] Daily reset: "
-                        + q.getTitle());
+                System.out.println("[Quest] Daily reset: " + q.getTitle());
             }
         }
     }
 
-    // ─────────────────────────────────────────────────────────
-    //  PRIVATE HELPERS
-    // ─────────────────────────────────────────────────────────
-
-    private void applyStatBonus(CharacterStats stats,
-                                QuestCategory category,
-                                int difficulty) {
+    private void applyStatBonus(CharacterStats stats, QuestCategory category, int difficulty) {
         int bonus = difficulty;
         switch (category) {
-            case FITNESS   ->
-                    stats.setStrength(
-                            stats.getStrength() + bonus);
-            case STUDY     ->
-                    stats.setIntelligence(
-                            stats.getIntelligence() + bonus);
-            case SELF_CARE ->
-                    stats.setSpirit(
-                            stats.getSpirit() + bonus);
+            case FITNESS   -> stats.setStrength(stats.getStrength() + bonus);
+            case STUDY     -> stats.setIntelligence(stats.getIntelligence() + bonus);
+            case SELF_CARE -> stats.setSpirit(stats.getSpirit() + bonus);
             case OTHER     -> {}
         }
     }

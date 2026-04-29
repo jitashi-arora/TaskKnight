@@ -151,12 +151,36 @@ public class UserDAO {
         user.setPasswordHash(rs.getString("password_hash"));
         user.setSalt(rs.getString("salt"));
 
+        // ADD THESE TWO LINES
+        user.setCurrentStreak(rs.getInt("current_streak"));
+        user.setLastLoginDate(rs.getString("last_login_date"));
+        user.setAvatarPath(rs.getString("avatar_path"));
         String createdAt = rs.getString("created_at");
         if (createdAt != null) {
-            user.setCreatedAt(LocalDateTime.parse(
-                    createdAt.replace(" ", "T")
-            ));
+            user.setCreatedAt(java.time.LocalDateTime.parse(createdAt.replace(" ", "T")));
         }
         return user;
+    }
+
+    public void updateStreak(int userId, int streak, String date) {
+        String sql = "UPDATE users SET current_streak = ?, last_login_date = ? WHERE id = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, streak);
+            ps.setString(2, date);
+            ps.setInt(3, userId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.err.println("[UserDAO] Streak update failed: " + e.getMessage());
+        }
+    }
+    public void updateAvatar(int userId, String path) {
+        String sql = "UPDATE users SET avatar_path = ? WHERE id = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, path);
+            ps.setInt(2, userId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.err.println("[UserDAO] Avatar update failed: " + e.getMessage());
+        }
     }
 }
